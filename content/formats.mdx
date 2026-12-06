@@ -1,0 +1,24 @@
+---
+title: Định dạng nội dung
+description: Cách dùng Markdown, MDX, JSON và Astro trong wiki.
+---
+
+## Markdown và README.md
+
+Astro dựng tệp `.md` trong `src/pages/` thành trang tĩnh. Trang mẫu [README.md](/readme) dùng cách này và một layout dùng chung.
+
+Với bài cần sidebar và TOC của Fumadocs, dùng `.mdx` trong `content/`. MDX vẫn dùng cú pháp Markdown thông thường.
+
+## MDX và component
+
+Chọn `.mdx` khi cần nhúng component React. Dùng các component có sẵn trong Fumadocs trước, rồi mới thêm component riêng vào `src/components/`.
+
+## JSON
+
+Lưu dữ liệu có cấu trúc trong `src/data/` rồi import vào trang Astro. Dữ liệu được đưa vào HTML lúc build nên không cần API hoặc database.
+
+Mở [trang demo](/examples) để xem JSON được hiển thị cùng component shadcn/ui.
+
+## HTML, CSS và JavaScript
+
+Tạo trang `.astro` trong `src/pages/` khi cần bố cục tùy chỉnh, HTML, CSS hoặc JavaScript trình duyệt. Astro chỉ gửi JavaScript khi trang thực sự cần tương tác.

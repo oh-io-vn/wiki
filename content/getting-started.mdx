@@ -1,0 +1,38 @@
+---
+title: Bắt đầu viết bài
+description: Cách thêm một trang MDX vào wiki.
+---
+
+## Tạo trang mới
+
+Tạo tệp `.mdx` trong thư mục `content/`. Đường dẫn của tệp sẽ trở thành đường dẫn của trang.
+
+```text
+content/huong-dan/cai-dat.mdx
+```
+
+Trang sẽ xuất hiện tại `/huong-dan/cai-dat`. Fumadocs đưa trang vào sidebar dựa trên cấu trúc thư mục và cấu hình trong `meta.json`.
+
+## Viết phần đầu trang
+
+Mỗi bài nên có tiêu đề và mô tả trong frontmatter.
+
+```md
+---
+title: Tên bài viết
+description: Mô tả ngắn xuất hiện trong metadata.
+---
+
+## Tiêu đề đầu tiên
+
+Nội dung bài viết bắt đầu từ cấp hai vì tiêu đề trang đã được hiển thị tự động.
+```
+
+## Chạy và build
+
+```sh
+npm run dev
+npm run build
+```
+
+Build tạo website tĩnh trong thư mục `dist/`.

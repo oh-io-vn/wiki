@@ -1,0 +1,51 @@
+---
+import HomeLayout from "@fumapress/astro/components/HomeLayout.astro";
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description?: string;
+  };
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<HomeLayout title={frontmatter.title} description={frontmatter.description}>
+  <main class="markdown-page mx-auto w-full max-w-3xl px-5 py-12 sm:px-8">
+    <h1>{frontmatter.title}</h1>
+    <slot />
+  </main>
+</HomeLayout>
+
+<style>
+  .markdown-page :global(h1) {
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+
+  .markdown-page :global(h2) {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .markdown-page :global(p),
+  .markdown-page :global(li) {
+    line-height: 1.75;
+  }
+
+  .markdown-page :global(ul) {
+    padding-left: 1.5rem;
+    list-style: disc;
+  }
+
+  .markdown-page :global(a) {
+    color: var(--fd-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

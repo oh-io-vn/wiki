@@ -1,0 +1,68 @@
+---
+import HomeLayout from "@fumapress/astro/components/HomeLayout.astro";
+import { Button } from "@/components/ui/button";
+import example from "@/data/example.json";
+---
+
+<HomeLayout title={example.title} description={example.description}>
+  <main class="mx-auto flex w-full max-w-3xl flex-col gap-10 px-5 py-12 sm:px-8">
+    <header class="flex flex-col items-start gap-4">
+      <p class="text-sm text-muted-foreground">Trang Astro tĩnh</p>
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{example.title}</h1>
+      <p class="max-w-2xl text-base leading-7 text-muted-foreground">{example.description}</p>
+      <Button asChild variant="outline" size="lg">
+        <a href="/">Quay lại trang wiki</a>
+      </Button>
+    </header>
+
+    <section aria-labelledby="formats-title" class="rounded-xl border bg-card p-6 text-card-foreground">
+      <h2 id="formats-title" class="text-xl font-semibold">Dữ liệu JSON</h2>
+      <ul class="mt-5 grid gap-4 sm:grid-cols-3">
+        {example.formats.map((format) => (
+          <li class="rounded-lg bg-muted p-4">
+            <h3 class="font-medium">{format.label}</h3>
+            <p class="mt-2 text-sm leading-6 text-muted-foreground">{format.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="markup-title" class="flex flex-col items-start gap-4">
+      <div>
+        <h2 id="markup-title" class="text-xl font-semibold">HTML và JavaScript</h2>
+        <p class="mt-2 text-sm leading-6 text-muted-foreground">
+          Nút dưới đây dùng HTML và một đoạn script nhỏ để mở phần JSON.
+        </p>
+      </div>
+      <button
+        id="toggle-json"
+        type="button"
+        aria-controls="json-panel"
+        aria-expanded="false"
+        class="rounded-md border bg-background px-4 py-2 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        Hiện JSON
+      </button>
+      <pre id="json-panel" hidden class="w-full overflow-x-auto rounded-lg border bg-muted p-4 text-sm"><code>{JSON.stringify(example, null, 2)}</code></pre>
+    </section>
+  </main>
+</HomeLayout>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("#toggle-json");
+  const panel = document.querySelector<HTMLPreElement>("#json-panel");
+
+  toggle?.addEventListener("click", () => {
+    if (!panel || !toggle) return;
+
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute("aria-expanded", String(!panel.hidden));
+    toggle.textContent = panel.hidden ? "Hiện JSON" : "Ẩn JSON";
+  });
+</script>
+
+<style>
+  #json-panel[hidden] {
+    display: none;
+  }
+</style>

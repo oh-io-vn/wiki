@@ -1,0 +1,18 @@
+{
+  "title": "Demo định dạng dữ liệu",
+  "description": "Dữ liệu JSON được import lúc build và hiển thị trong trang Astro tĩnh.",
+  "formats": [
+    {
+      "label": "Markdown",
+      "detail": "Bài viết và tài liệu hướng dẫn."
+    },
+    {
+      "label": "MDX",
+      "detail": "Bài viết có nhúng component."
+    },
+    {
+      "label": "JSON",
+      "detail": "Dữ liệu cấu trúc được đóng gói lúc build."
+    }
+  ]
+}
