@@ -27,5 +27,10 @@ export default createPress(
   site: {
     name: "Oh Wiki",
   },
-  ui: { translations },
+  ui: {
+    translations,
+    layoutProps: {
+      githubUrl: "https://github.com/oh-io-vn/wiki",
+    },
+  },
 });
