@@ -6,25 +6,12 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const routePaths = JSON.parse(
   await readFile(join(root, "src/data/legacy-article-paths.json"), "utf8"),
 );
-
-const locales = {
-  en: "English",
-  fr: "French",
-  ca: "Catalan",
-  de: "German",
-  pt: "Portuguese",
-  ja: "Japanese",
-  es: "Spanish",
-  ce: "Chechen",
-  cs: "Czech",
-  vi: "Vietnamese",
-  pl: "Polish",
-  sv: "Swedish",
-  it: "Italian",
-  hu: "Hungarian",
-  fi: "Finnish",
-  id: "Indonesian",
-};
+const localeData = JSON.parse(
+  await readFile(join(root, "src/data/locales.json"), "utf8"),
+);
+const locales = Object.fromEntries(
+  localeData.map(({ code, englishName }) => [code, englishName]),
+);
 
 const routes = routePaths.map((route) => {
   const match = /^\/([a-z]{2})\/(.+)$/.exec(route);
@@ -116,11 +103,14 @@ for (const article of articles.values()) {
   const safeSlug = JSON.stringify(encodeRouteSegment(article.slug));
   const safeTitle = JSON.stringify(article.title);
   const safeDescription = JSON.stringify(description);
+  const safeSourceUrl = JSON.stringify(sourceUrl);
+  const safeSourceTitle = JSON.stringify(article.title);
   const summary = escapeMarkdownText(article.extract);
   const citation = `[${escapeMarkdownLink(article.title)}](${sourceUrl})`;
   const body = article.extract
     ? `## ${article.lang === "vi" ? "Tóm lược" : "Summary"}\n\n${summary}\n\n## Source and license\n\nAdapted and shortened from ${citation}, by Wikipedia contributors. The source text is available under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/). This summary is formatted for Oh Wiki.\n`
     : `## Summary\n\nA summary is not available in the ${locales[article.lang]} source edition yet. Use the source link below to read the original article.\n\n## Source and license\n\n${citation}\n`;
+  const sourceMetadata = `locale: ${article.lang}\ncontentType: article\ncontentStatus: ${article.extract ? "summary" : "source-only"}\nsourceTitle: ${safeSourceTitle}\nsourceUrl: ${safeSourceUrl}\nlicense: CC-BY-SA-4.0\n`;
 
   await mkdir(dirname(localizedPath), { recursive: true });
   if (oldBaseFile !== baseFile) {
@@ -129,7 +119,7 @@ for (const article of articles.values()) {
   await rm(localizedPath.replace(/\.mdx$/, ".md"), { force: true });
   await writeFile(
     localizedPath,
-    `---\ntitle: ${safeTitle}\ndescription: ${safeDescription}\nslug: ${safeSlug}\n---\n\n${body}`,
+    `---\ntitle: ${safeTitle}\ndescription: ${safeDescription}\nslug: ${safeSlug}\n${sourceMetadata}---\n\n${body}`,
     "utf8",
   );
 
@@ -140,6 +130,7 @@ for (const article of articles.values()) {
     const fallbackDescription = JSON.stringify(
       `The original article is available in ${locales[article.lang]}.`,
     );
+    const fallbackMetadata = `locale: en\ncontentType: article\ncontentStatus: fallback\nsourceTitle: ${safeSourceTitle}\nsourceUrl: ${safeSourceUrl}\nlicense: CC-BY-SA-4.0\nnoindex: true\n`;
     await mkdir(dirname(fallbackPath), { recursive: true });
     if (oldBaseFile !== baseFile) {
       await rm(join(englishDir, `${oldBaseFile}.mdx`), { force: true });
@@ -147,7 +138,7 @@ for (const article of articles.values()) {
     await rm(fallbackPath.replace(/\.mdx$/, ".md"), { force: true });
     await writeFile(
       fallbackPath,
-      `---\ntitle: ${fallbackTitle}\ndescription: ${fallbackDescription}\nslug: ${safeSlug}\n---\n\n## Summary\n\nThe restored summary is available in ${locales[article.lang]}. This English version has not been prepared yet.\n\n## Source and license\n\nAdapted and shortened from ${citation}, by Wikipedia contributors. The source text is available under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).\n`,
+      `---\ntitle: ${fallbackTitle}\ndescription: ${fallbackDescription}\nslug: ${safeSlug}\n${fallbackMetadata}---\n\n## Summary\n\nThe restored summary is available in ${locales[article.lang]}. This English version has not been prepared yet.\n\n## Source and license\n\nAdapted and shortened from ${citation}, by Wikipedia contributors. The source text is available under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/).\n`,
       "utf8",
     );
   }

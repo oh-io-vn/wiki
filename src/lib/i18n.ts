@@ -1,25 +1,13 @@
 import { defineI18n } from "fumadocs-core/i18n";
 import { uiTranslations } from "fumadocs-ui/i18n";
+import locales from "../data/locales.json";
+
+const localeNames: Record<string, { displayName: string }> = Object.fromEntries(
+  locales.map(({ code, name }) => [code, { displayName: name }]),
+);
 
 export const i18n = defineI18n({
-  languages: [
-    "en",
-    "fr",
-    "ca",
-    "de",
-    "pt",
-    "ja",
-    "es",
-    "ce",
-    "cs",
-    "vi",
-    "pl",
-    "sv",
-    "it",
-    "hu",
-    "fi",
-    "id",
-  ],
+  languages: locales.map(({ code }) => code),
   defaultLanguage: "en",
   fallbackLanguage: "en",
   hideLocale: "never",
@@ -30,23 +18,9 @@ export const translations = i18n
   .translations()
   .extend(uiTranslations())
   .add({
-    en: { displayName: "English" },
-    fr: { displayName: "Français" },
-    ca: { displayName: "Català" },
-    de: { displayName: "Deutsch" },
-    pt: { displayName: "Português" },
-    ja: { displayName: "日本語" },
-    es: { displayName: "Español" },
-    ce: { displayName: "Нохчийн" },
-    cs: { displayName: "Čeština" },
-    pl: { displayName: "Polski" },
-    sv: { displayName: "Svenska" },
-    it: { displayName: "Italiano" },
-    hu: { displayName: "Magyar" },
-    fi: { displayName: "Suomi" },
-    id: { displayName: "Bahasa Indonesia" },
+    ...localeNames,
     vi: {
-      displayName: "Tiếng Việt",
+      ...localeNames.vi,
       "Ask AI(AI chat button)": "Hỏi AI",
       "Back to Home(404 not found page)": "Về trang chủ",
       "Choose a language(language switcher)": "Chọn ngôn ngữ",

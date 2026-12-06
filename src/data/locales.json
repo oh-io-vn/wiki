@@ -1,0 +1,18 @@
+[
+  { "code": "en", "name": "English", "englishName": "English" },
+  { "code": "fr", "name": "Français", "englishName": "French" },
+  { "code": "ca", "name": "Català", "englishName": "Catalan" },
+  { "code": "de", "name": "Deutsch", "englishName": "German" },
+  { "code": "pt", "name": "Português", "englishName": "Portuguese" },
+  { "code": "ja", "name": "日本語", "englishName": "Japanese" },
+  { "code": "es", "name": "Español", "englishName": "Spanish" },
+  { "code": "ce", "name": "Нохчийн", "englishName": "Chechen" },
+  { "code": "cs", "name": "Čeština", "englishName": "Czech" },
+  { "code": "vi", "name": "Tiếng Việt", "englishName": "Vietnamese" },
+  { "code": "pl", "name": "Polski", "englishName": "Polish" },
+  { "code": "sv", "name": "Svenska", "englishName": "Swedish" },
+  { "code": "it", "name": "Italiano", "englishName": "Italian" },
+  { "code": "hu", "name": "Magyar", "englishName": "Hungarian" },
+  { "code": "fi", "name": "Suomi", "englishName": "Finnish" },
+  { "code": "id", "name": "Bahasa Indonesia", "englishName": "Indonesian" }
+]

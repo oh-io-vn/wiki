@@ -22,7 +22,32 @@ export default createPress(
   { i18n, loaderPlugins: [slugsPlugin(slugsFromData())] },
 ).config({
   preset: recommendedPreset({
+    llms: {
+      filter: (page) => page.data.noindex !== true,
+      section: (folder) => (folder.index !== undefined ? { collapse: true } : false),
+    },
     ogImage: { options: { fonts: [{ name: "Geist", data: geistVietnamese }] } },
+    robots: {
+      additionalContent: "Content-Signal: search=yes, ai-train=no, use=reference",
+    },
+    search: {
+      buildIndex: async function (page) {
+        const data = await this.getPageData(page);
+        const indexPage =
+          page.data.noindex !== true && page.data.locale === page.locale;
+        const structuredData = indexPage
+          ? await this.getPageStructuredData(page)
+          : undefined;
+
+        return {
+          id: page.locale ? `${page.locale}:${page.url}` : page.url,
+          title: indexPage ? data.title : "",
+          description: indexPage ? data.description : undefined,
+          url: page.url,
+          structuredData: structuredData ?? { headings: [], contents: [] },
+        };
+      },
+    },
   }),
   site: {
     name: "Oh Wiki",

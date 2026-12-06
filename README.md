@@ -29,6 +29,16 @@ Content is organized under `content/<locale>/`. The site supports `en`, `fr`, `c
 
 Legacy URL paths are listed in `src/data/legacy-article-paths.json`. Run `node scripts/import-wikipedia-articles.mjs` to regenerate sourced summaries. The script retrieves content from the Wikipedia API. Standard builds use committed content and do not need network access.
 
+## Agent and machine-readable access
+
+Fumapress generates per-page Markdown files, `/llms-full.txt`, `/sitemap.xml`, `/rss.xml`, and `/robots.txt`. The concise `/llms.txt` points to a machine-readable locale manifest at `/content-index.json`. Fetch `/content-index/<locale>.json` to find indexable pages, then read only the selected page's Markdown. Read [the agent guide](docs/agent-guide.md) before making content changes. The shared custom UI component catalogue is `src/data/component-registry.json`.
+
+Use `/content-index.json` to choose a locale, then `/content-index/<locale>.json` to find a page and retrieve only its Markdown file. `/llms-full.txt` contains the whole indexable corpus and is intended for broad reviews.
+
+## Content validation
+
+Run `npm run validate:content` to check frontmatter, locale coverage, route uniqueness, source attribution, license metadata, fallback pages, and the component registry. GitHub Actions runs this validation before type checking and the static build.
+
 ## Deployment
 
 GitHub Actions checks types and builds the site on pull requests. A push to `main` publishes `dist/` to GitHub Pages. You can also rerun the workflow from the Actions tab.

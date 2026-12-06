@@ -1,24 +1,8 @@
 ---
 import HomeLayout from "@fumapress/astro/components/HomeLayout.astro";
+import locales from "../data/locales.json";
 
-const languages = [
-  { code: "vi", name: "Tiếng Việt" },
-  { code: "en", name: "English" },
-  { code: "fr", name: "Français" },
-  { code: "ca", name: "Català" },
-  { code: "de", name: "Deutsch" },
-  { code: "pt", name: "Português" },
-  { code: "ja", name: "日本語" },
-  { code: "es", name: "Español" },
-  { code: "ce", name: "Нохчийн" },
-  { code: "cs", name: "Čeština" },
-  { code: "pl", name: "Polski" },
-  { code: "sv", name: "Svenska" },
-  { code: "it", name: "Italiano" },
-  { code: "hu", name: "Magyar" },
-  { code: "fi", name: "Suomi" },
-  { code: "id", name: "Bahasa Indonesia" },
-];
+const languages = locales;
 ---
 
 <HomeLayout title="Oh Wiki" description="Kho tri thức đa ngôn ngữ của oh.io.vn.">

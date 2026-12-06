@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "customComponents": [
+    {
+      "name": "Button",
+      "file": "src/components/ui/button.tsx",
+      "export": "Button",
+      "import": "@/components/ui/button",
+      "props": {
+        "variant": ["default", "outline", "secondary", "ghost", "destructive", "link"],
+        "size": ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
+        "asChild": "boolean"
+      },
+      "usage": "<Button asChild variant=\"outline\"><a href=\"/\">Home</a></Button>"
+    }
+  ],
+  "markdownFeatures": [
+    "Fumadocs callouts",
+    "Code block titles",
+    "Tabs"
+  ]
+}
