@@ -4,13 +4,13 @@
 
 ## Find content
 
-- [Locale index manifest](https://oh.io.vn/content-index.json): lists supported locales, page counts, and compact per-locale indexes.
-- [English home page](https://oh.io.vn/en.md)
-- [Vietnamese home page](https://oh.io.vn/vi.md)
-- [Sitemap](https://oh.io.vn/sitemap.xml)
+- [Locale index manifest](https://wiki.oh.io.vn/content-index.json): lists supported locales, page counts, and compact per-locale indexes.
+- [English home page](https://wiki.oh.io.vn/en.md)
+- [Vietnamese home page](https://wiki.oh.io.vn/vi.md)
+- [Sitemap](https://wiki.oh.io.vn/sitemap.xml)
 
 ## Read content
 
 Use a per-locale index to find relevant pages, then fetch only the page's `markdownUrl`. Article fallback placeholders are excluded. A page's Markdown is available at the URL listed in the index.
 
-- [Full Markdown corpus](https://oh.io.vn/llms-full.txt): use only for broad reviews because it contains all indexable pages.
+- [Full Markdown corpus](https://wiki.oh.io.vn/llms-full.txt): use only for broad reviews because it contains all indexable pages.

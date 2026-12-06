@@ -15,7 +15,7 @@ export const GET: APIRoute = async ({ params }) => {
   return new Response(
     `${JSON.stringify({
       schemaVersion: 1,
-      site: "https://oh.io.vn",
+      site: "https://wiki.oh.io.vn",
       locale: locale.code,
       language: locale.name,
       pageCount: pages.length,

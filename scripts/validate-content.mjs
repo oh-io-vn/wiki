@@ -11,6 +11,7 @@ const errors = [];
 const routes = new Map();
 const homeLocales = new Set();
 const statusCounts = new Map();
+const articleMatrix = new Map();
 
 for (const file of await listFiles(join(root, "content"), ".mdx")) {
   const source = await readFile(file, "utf8");
@@ -47,6 +48,21 @@ for (const file of await listFiles(join(root, "content"), ".mdx")) {
       errors.push(`${relativePath}: contentStatus must be summary, source-only, or fallback`);
     }
     if (!data.sourceTitle?.trim()) errors.push(`${relativePath}: sourceTitle is required`);
+    if (!localeCodes.has(data.sourceLocale)) {
+      errors.push(`${relativePath}: sourceLocale must be one of the supported locales`);
+    }
+    if (!["original", "ai-translated"].includes(data.translationStatus)) {
+      errors.push(`${relativePath}: translationStatus must be original or ai-translated`);
+    }
+    if (data.contentStatus !== "summary" || data.noindex === true) {
+      errors.push(`${relativePath}: every article locale must contain an indexable localized summary`);
+    }
+    if (data.translationStatus === "original" && data.locale !== data.sourceLocale) {
+      errors.push(`${relativePath}: original content locale must match sourceLocale`);
+    }
+    if (data.translationStatus !== "original" && data.locale === data.sourceLocale) {
+      errors.push(`${relativePath}: source-language content must be marked original`);
+    }
     if (!data.sourceUrl) {
       errors.push(`${relativePath}: sourceUrl is required`);
     } else {
@@ -65,19 +81,39 @@ for (const file of await listFiles(join(root, "content"), ".mdx")) {
     if (data.license !== "CC-BY-SA-4.0") {
       errors.push(`${relativePath}: license must be CC-BY-SA-4.0`);
     }
-    if (!/^## (?:Source and license|Nguồn và giấy phép)\s*$/m.test(body)) {
-      errors.push(`${relativePath}: a Source and license section is required`);
+    if ((body.match(/^## .+$/gm) ?? []).length < 2) {
+      errors.push(`${relativePath}: localized summary and source sections are required`);
     }
     if (data.contentStatus === "fallback" && data.noindex !== true) {
       errors.push(`${relativePath}: fallback pages must set noindex: true`);
     }
     statusCounts.set(data.contentStatus, (statusCounts.get(data.contentStatus) ?? 0) + 1);
+    const articleSlug = normalizeSlug(slug);
+    const locales = articleMatrix.get(articleSlug) ?? new Map();
+    if (locales.has(data.locale)) {
+      errors.push(`${relativePath}: article '${articleSlug}' appears more than once in ${data.locale}`);
+    } else {
+      locales.set(data.locale, { data, relativePath, body });
+      articleMatrix.set(articleSlug, locales);
+    }
   } else if (data.contentStatus || data.sourceUrl || data.sourceTitle || data.license) {
     errors.push(`${relativePath}: source metadata is reserved for article pages`);
   }
 }
 
 if (!homeLocales.has("en")) errors.push("content/en/index.mdx: English fallback home page is required");
+
+for (const [slug, localizedArticles] of articleMatrix) {
+  const missing = [...localeCodes].filter((code) => !localizedArticles.has(code));
+  const extra = [...localizedArticles.keys()].filter((code) => !localeCodes.has(code));
+  if (missing.length || extra.length) {
+    errors.push(`article '${slug}' must exist in every supported locale (missing: ${missing.join(", ") || "none"}; extra: ${extra.join(", ") || "none"})`);
+  }
+  for (const [locale, { data, relativePath }] of localizedArticles) {
+    const source = [...localizedArticles.values()].find(({ data: entry }) => entry.locale === data.sourceLocale);
+    if (!source) errors.push(`${relativePath}: source-language article is missing for '${slug}'`);
+  }
+}
 
 const notFoundHtml = await readFile(join(root, "public/404.html"), "utf8");
 const localeSetMatch = /const supportedLocales = new Set\(\[([\s\S]*?)\]\);/.exec(notFoundHtml);
@@ -115,7 +151,7 @@ if (errors.length > 0) {
   process.exitCode = 1;
 } else {
   process.stdout.write(
-    `Validated ${routes.size} routes across ${localeCodes.size} locales. ${homeLocales.size} locales have a native home page; the rest use the English fallback. Article status counts: ${JSON.stringify(Object.fromEntries(statusCounts))}.\n`,
+    `Validated ${routes.size} routes across ${localeCodes.size} locales. ${articleMatrix.size} articles have ${articleMatrix.size * localeCodes.size} localized pages. Article status counts: ${JSON.stringify(Object.fromEntries(statusCounts))}.\n`,
   );
 }
 
@@ -156,4 +192,12 @@ function parseScalar(value) {
   if (value === "true") return true;
   if (value === "false") return false;
   return value;
+}
+
+function normalizeSlug(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
 }

@@ -1,6 +1,6 @@
 # Oh Wiki
 
-A static wiki for [oh.io.vn](https://oh.io.vn), built with Fumapress on Astro, Fumadocs UI, Tailwind CSS, shadcn/ui, and TypeScript.
+A static wiki for [wiki.oh.io.vn](https://wiki.oh.io.vn), built with Fumapress on Astro, Fumadocs UI, Tailwind CSS, shadcn/ui, and TypeScript.
 
 ## Requirements
 
@@ -25,9 +25,9 @@ Astro writes HTML, CSS, JavaScript, and other static assets to `dist/`. Fumadocs
 
 ## Locales and restored articles
 
-Content is organized under `content/<locale>/`. The site supports `en`, `fr`, `ca`, `de`, `pt`, `ja`, `es`, `ce`, `cs`, `vi`, `pl`, `sv`, `it`, `hu`, `fi`, and `id`. Pages without a locale-specific version currently fall back to English and link to their source.
+Content is organized under `content/<locale>/`. The site supports `en`, `fr`, `ca`, `de`, `pt`, `ja`, `es`, `ce`, `cs`, `vi`, `pl`, `sv`, `it`, `hu`, `fi`, and `id`. All 75 restored article summaries have a localized page in every supported locale.
 
-Legacy URL paths are listed in `src/data/legacy-article-paths.json`. Run `node scripts/import-wikipedia-articles.mjs` to regenerate sourced summaries. The script retrieves content from the Wikipedia API. Standard builds use committed content and do not need network access.
+Legacy article paths are listed in `src/data/legacy-article-paths.json`. All 75 restored article summaries are available in the 16 supported locales. Run `node scripts/import-wikipedia-articles.mjs` to regenerate source summaries. The script retrieves content from the Wikipedia API. Standard builds use committed content and do not need network access.
 
 ## Agent and machine-readable access
 
@@ -45,8 +45,8 @@ GitHub Actions checks types and builds the site on pull requests. A push to `mai
 
 - Node.js version `24`
 - GitHub Pages source set to `GitHub Actions`
-- Custom domain set to `oh.io.vn`
-- Cloudflare manages DNS only. The apex records point to GitHub Pages in DNS-only mode.
+- Custom domain set to `wiki.oh.io.vn`
+- Cloudflare manages DNS only. The `wiki` subdomain points to GitHub Pages in DNS-only mode.
 
 ## Project structure
 

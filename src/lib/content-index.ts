@@ -20,8 +20,10 @@ export async function getContentIndexPages(locale?: string) {
         language: localeNames.get(pageLocale) ?? pageLocale,
         type: data.contentType,
         ...(data.contentStatus ? { status: data.contentStatus } : {}),
-        url: new URL(path, "https://oh.io.vn").href,
-        markdownUrl: new URL(`${path}.md`, "https://oh.io.vn").href,
+        ...(data.sourceLocale ? { sourceLocale: data.sourceLocale } : {}),
+        ...(data.translationStatus ? { translationStatus: data.translationStatus } : {}),
+        url: new URL(path, "https://wiki.oh.io.vn").href,
+        markdownUrl: new URL(`${path}.md`, "https://wiki.oh.io.vn").href,
         ...(data.sourceUrl
           ? {
               source: {

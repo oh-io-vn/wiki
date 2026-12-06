@@ -110,7 +110,7 @@ for (const article of articles.values()) {
   const body = article.extract
     ? `## ${article.lang === "vi" ? "Tóm lược" : "Summary"}\n\n${summary}\n\n## Source and license\n\nAdapted and shortened from ${citation}, by Wikipedia contributors. The source text is available under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/). This summary is formatted for Oh Wiki.\n`
     : `## Summary\n\nA summary is not available in the ${locales[article.lang]} source edition yet. Use the source link below to read the original article.\n\n## Source and license\n\n${citation}\n`;
-  const sourceMetadata = `locale: ${article.lang}\ncontentType: article\ncontentStatus: ${article.extract ? "summary" : "source-only"}\nsourceTitle: ${safeSourceTitle}\nsourceUrl: ${safeSourceUrl}\nlicense: CC-BY-SA-4.0\n`;
+  const sourceMetadata = `locale: ${article.lang}\nsourceLocale: ${article.lang}\ncontentType: article\ncontentStatus: ${article.extract ? "summary" : "source-only"}\ntranslationStatus: original\nsourceTitle: ${safeSourceTitle}\nsourceUrl: ${safeSourceUrl}\nlicense: CC-BY-SA-4.0\n`;
 
   await mkdir(dirname(localizedPath), { recursive: true });
   if (oldBaseFile !== baseFile) {
