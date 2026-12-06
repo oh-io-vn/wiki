@@ -65,7 +65,7 @@ for (const file of await listFiles(join(root, "content"), ".mdx")) {
     if (data.license !== "CC-BY-SA-4.0") {
       errors.push(`${relativePath}: license must be CC-BY-SA-4.0`);
     }
-    if (!/^## Source and license\s*$/m.test(body)) {
+    if (!/^## (?:Source and license|Nguồn và giấy phép)\s*$/m.test(body)) {
       errors.push(`${relativePath}: a Source and license section is required`);
     }
     if (data.contentStatus === "fallback" && data.noindex !== true) {
