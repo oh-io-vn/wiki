@@ -1,54 +1,54 @@
 # Oh Wiki
 
-Skeleton wiki tĩnh cho oh.io.vn. Dự án dùng Fumapress trên Astro, Fumadocs UI, Tailwind CSS, shadcn/ui và TypeScript.
+A static wiki for [oh.io.vn](https://oh.io.vn), built with Fumapress on Astro, Fumadocs UI, Tailwind CSS, shadcn/ui, and TypeScript.
 
-## Yêu cầu
+## Requirements
 
 - Node.js `24`
 - npm
 
-## Chạy tại máy
+## Run locally
 
 ```sh
 npm install
 npm run dev
 ```
 
-## Build tĩnh
+## Build the static site
 
 ```sh
 npm run build
 npm run preview
 ```
 
-Astro xuất HTML, CSS, JavaScript và tài sản tĩnh vào `dist/`. Tìm kiếm Fumadocs dùng chỉ mục FlexSearch được tạo lúc build và chạy trong trình duyệt.
+Astro writes HTML, CSS, JavaScript, and other static assets to `dist/`. Fumadocs search uses a FlexSearch index generated during the build and runs in the browser.
 
-## Ngôn ngữ và bài viết phục hồi
+## Locales and restored articles
 
-Nội dung được nhóm trong `content/<locale>/`. Site hiện hỗ trợ `en`, `fr`, `ca`, `de`, `pt`, `ja`, `es`, `ce`, `cs`, `vi`, `pl`, `sv`, `it`, `hu`, `fi` và `id`. Bài được đặt dưới locale nguồn. Nếu một bài chưa có bản riêng trong locale đang mở, trang dự phòng tiếng Anh nêu trạng thái và liên kết nguồn.
+Content is organized under `content/<locale>/`. The site supports `en`, `fr`, `ca`, `de`, `pt`, `ja`, `es`, `ce`, `cs`, `vi`, `pl`, `sv`, `it`, `hu`, `fi`, and `id`. Pages without a locale-specific version currently fall back to English and link to their source.
 
-Danh sách đường dẫn cũ nằm trong `src/data/legacy-article-paths.json`. Chạy `node scripts/import-wikipedia-articles.mjs` để tạo lại các bản tóm lược đã ghi nguồn. Lệnh này truy cập Wikipedia qua API, còn build thông thường dùng nội dung đã commit và không cần mạng.
+Legacy URL paths are listed in `src/data/legacy-article-paths.json`. Run `node scripts/import-wikipedia-articles.mjs` to regenerate sourced summaries. The script retrieves content from the Wikipedia API. Standard builds use committed content and do not need network access.
 
-## Deploy
+## Deployment
 
-GitHub Actions kiểm tra kiểu và build trên pull request. Khi push lên `main`, workflow gửi `dist/` lên GitHub Pages. Có thể chạy lại thủ công từ tab Actions.
+GitHub Actions checks types and builds the site on pull requests. A push to `main` publishes `dist/` to GitHub Pages. You can also rerun the workflow from the Actions tab.
 
-- Node.js `24`
-- GitHub Pages source `GitHub Actions`
-- Custom domain `oh.io.vn`
-- Cloudflare chỉ quản lý DNS. Apex dùng các bản ghi A của GitHub Pages ở chế độ `DNS only`.
+- Node.js version `24`
+- GitHub Pages source set to `GitHub Actions`
+- Custom domain set to `oh.io.vn`
+- Cloudflare manages DNS only. The apex records point to GitHub Pages in DNS-only mode.
 
-## Cấu trúc chính
+## Project structure
 
 ```text
-content/<locale>/    Bài MDX theo ngôn ngữ, có sidebar và TOC
-src/components/ui/    Component shadcn/ui
-src/data/             Dữ liệu JSON được import lúc build
-scripts/              Công cụ nhập bài có ghi nguồn
-src/pages/            Trang Astro và Markdown tùy chỉnh
-src/app.css           Theme Fumadocs, Tailwind và shadcn/ui
+content/<locale>/    Localized MDX pages with a sidebar and table of contents
+src/components/ui/   shadcn/ui components
+src/data/            JSON data imported during the build
+scripts/             Sourced article import tools
+src/pages/           Astro pages and standalone Markdown pages
+src/app.css          Fumadocs, Tailwind, and shadcn/ui theme
 ```
 
-Thêm bài MDX có sidebar và TOC vào thư mục locale phù hợp. Đặt trang Markdown độc lập trong `src/pages/`. Thêm trang có HTML, CSS hoặc JavaScript vào `src/pages/`. Dùng component Fumadocs hoặc shadcn/ui trước khi viết component riêng.
+Add MDX pages to the appropriate locale directory to include them in the sidebar and table of contents. Put standalone Markdown pages and pages with custom HTML, CSS, or JavaScript in `src/pages/`. Prefer Fumadocs and shadcn/ui components before writing custom components.
 
-MDX có thể chạy component và JavaScript. Chỉ thêm tệp MDX từ nguồn bạn tin cậy. Không cần máy chủ ứng dụng hay database cho cấu hình này.
+MDX can run components and JavaScript. Only add MDX from trusted sources. This setup does not need an application server or database.
