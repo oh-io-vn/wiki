@@ -242,6 +242,7 @@ function wikipediaSearchUrl(lang, title) {
 function encodeRouteSegment(value) {
   return encodeURI(value)
     .replaceAll("#", "%23")
-    .replaceAll("?", "%3F")
+    // GitHub Pages treats %3F as a query delimiter, so keep question marks out of generated paths.
+    .replaceAll("?", "-question")
     .replaceAll("'", "%27");
 }

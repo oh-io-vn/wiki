@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | Oh Wiki</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+      body { display: grid; min-height: 100vh; place-items: center; margin: 0; }
+      main { max-width: 36rem; padding: 2rem; }
+      a { color: inherit; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <p>This page may have moved or may not exist.</p>
+      <a href="/">Return to Oh Wiki</a>
+    </main>
+    <script>
+      const supportedLocales = new Set([
+        "en", "fr", "ca", "de", "pt", "ja", "es", "ce",
+        "cs", "vi", "pl", "sv", "it", "hu", "fi", "id",
+      ]);
+      const path = window.location.pathname
+        .replace(/%[0-9a-f]{2}/gi, (escape) => escape.toUpperCase())
+        .replace(/\/$/, "");
+      const match = /^\/([a-z]{2})\/Huh%3F!$/.exec(path);
+
+      if (match && supportedLocales.has(match[1])) {
+        window.location.replace(
+          `/${match[1]}/Huh-question!/${window.location.search}${window.location.hash}`,
+        );
+      }
+    </script>
+  </body>
+</html>
