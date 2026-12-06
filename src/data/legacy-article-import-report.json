@@ -1,0 +1,24 @@
+{
+  "routes": 75,
+  "uniqueRoutes": 75,
+  "locales": [
+    "en",
+    "fr",
+    "ca",
+    "de",
+    "pt",
+    "ja",
+    "es",
+    "ce",
+    "cs",
+    "vi",
+    "pl",
+    "sv",
+    "it",
+    "hu",
+    "fi",
+    "id"
+  ],
+  "articlesWithSummary": 75,
+  "articlesWithoutSummary": []
+}

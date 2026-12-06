@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { getCollection } from "astro:content";
 import { toFumadocsSource } from "@fumadocs/astro/source";
 import { createPress, recommendedPreset } from "@fumapress/astro/config";
+import { slugsFromData, slugsPlugin } from "fumadocs-core/source/plugins/slugs";
 import { i18n, translations } from "./src/lib/i18n";
 
 const geistVietnamese = await readFile(
@@ -18,7 +19,7 @@ const geistVietnamese = await readFile(
 
 export default createPress(
   toFumadocsSource(await getCollection("docs"), await getCollection("meta")),
-  { i18n },
+  { i18n, loaderPlugins: [slugsPlugin(slugsFromData())] },
 ).config({
   preset: recommendedPreset({
     ogImage: { options: { fonts: [{ name: "Geist", data: geistVietnamese }] } },
