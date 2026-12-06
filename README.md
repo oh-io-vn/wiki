@@ -4,7 +4,7 @@ Skeleton wiki tĩnh cho oh.io.vn. Dự án dùng Fumapress trên Astro, Fumadocs
 
 ## Yêu cầu
 
-- Node.js 22.23.4 trở lên
+- Node.js `24`
 - npm
 
 ## Chạy tại máy
@@ -25,13 +25,16 @@ Astro xuất HTML, CSS, JavaScript và tài sản tĩnh vào `dist/`. Tìm kiế
 
 ## Cloudflare Pages
 
-Thiết lập project `oh-io-vn-wiki` với các giá trị sau.
+GitHub Actions chạy kiểm tra kiểu và build trên pull request. Khi push lên `main`, workflow triển khai thư mục `dist/` lên Cloudflare Pages qua Wrangler sau khi cấu hình xong Cloudflare.
 
 - Node.js `24`
-- Install command `npm ci --legacy-peer-deps`
-- Build command `npm run build`
-- Build output directory `dist`
+- Cloudflare Pages project `oh-io-vn-wiki`, production branch `main`
 - Production domain `wiki.oh.io.vn`
+- Repository Actions secret `CLOUDFLARE_API_TOKEN`, dùng token chỉ có quyền `Account / Cloudflare Pages / Edit`
+- Repository Actions variable `CLOUDFLARE_DEPLOY_ENABLED=true` để bật bước deploy
+- Account ID `db4085e11726e7ae060bf624f8f44a8e`, khai báo trong workflow
+
+Deploy thủ công từ máy phát triển bằng `npx wrangler pages deploy dist --project-name oh-io-vn-wiki --branch main` sau khi đã đăng nhập Wrangler.
 
 ## Cấu trúc chính
 
