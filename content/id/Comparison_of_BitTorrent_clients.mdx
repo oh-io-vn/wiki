@@ -1,21 +1,50 @@
 ---
 title: "Perbandingan klien BitTorrent"
-description: "Gambaran umum program untuk berbagi berkas antarpengguna dengan protokol BitTorrent."
+description: "Perbandingan berbasis sumber tentang arsitektur, kendali, streaming, dukungan protokol, dan kompromi praktis pada klien BitTorrent."
 slug: "Comparison_of_BitTorrent_clients"
 locale: id
 sourceLocale: en
+translationStatus: localized
 contentType: article
-contentStatus: summary
-translationStatus: ai-translated
+contentStatus: researched
+researchDate: 2026-12-07
 sourceTitle: "Comparison of BitTorrent clients"
 sourceUrl: "https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965"
 license: CC-BY-SA-4.0
 ---
 
-## Ringkasan
+## Peran dan protokol
 
-Klien BitTorrent adalah program untuk berbagi berkas antarpengguna dengan protokol BitTorrent. Protokol ini mengoordinasikan pengiriman berkas yang dibagi menjadi beberapa bagian di antara rekan yang terhubung dalam sebuah swarm. Klien memungkinkan pengguna bertukar data sebagai rekan dalam satu atau lebih swarm. Karena komunikasi antarpengguna tidak memerlukan server, arti "klien" di sini berbeda dari penggunaan umum dalam model klien-server. Bram Cohen, pencipta protokol tersebut, juga membuat klien BitTorrent pertama yang dirilis dengan nama BitTorrent pada Juli 2001. Banyak klien merupakan perangkat lunak bebas dan sumber terbuka, sedangkan yang lain berupa freeware, adware, atau shareware. Pengelola unduhan seperti FlashGet dan GetRight mendukung BitTorrent. Peramban Opera 12 juga dapat mentransfer berkas melalui protokol ini. Pada 2013, Thunder Networking Technologies mengungkapkan bahwa beberapa pegawainya diam-diam menyebarkan trojan melalui sejumlah rilis Xunlei, pengelola unduhan perusahaan yang mendukung BitTorrent. Xunlei tercantum dalam tabel perbandingan.
+Klien BitTorrent mengoordinasikan transfer peer-to-peer. Program ini membaca metadata torrent, menemukan peer melalui tracker atau mekanisme terdistribusi, meminta potongan data, memeriksa data yang diterima, lalu membagikan potongan yang tersedia kepada peer lain. Istilah “klien” di sini tidak berarti semua berkas berasal dari server pusat. Tracker, web seed, dan infrastruktur lain tetap dapat membantu menemukan atau menyediakan data. Protokol dasarnya dijelaskan dalam [BEP 3](https://www.bittorrent.org/beps/bep_0003.html). [BEP 5](https://www.bittorrent.org/beps/bep_0005.html) menetapkan DHT, sedangkan [BEP 52](https://www.bittorrent.org/beps/bep_0052.html) menjelaskan metadata dan hashing BitTorrent v2. Daftar [BEP](https://www.bittorrent.org/beps/bep_0000.html) memuat ekstensi lainnya.
+
+Protokol yang sama tidak membuat semua aplikasi serupa. Perbedaannya mencakup antarmuka, integrasi sistem operasi, kendali jarak jauh, otomasi, plugin, dan banyaknya opsi. Fitur tertentu dapat bergantung pada versi, build, plugin yang diaktifkan, atau sistem operasi. Perbandingan ini menilai arah desain dan alur kerja, bukan kecepatan unduh. Laju transfer dipengaruhi kesehatan swarm, keterjangkauan peer, batas koneksi, penyimpanan, dan jaringan. Tanpa pengujian terkendali, klaim tentang satu klien yang selalu paling cepat akan menyesatkan.
+
+## Contoh klien dengan pendekatan berbeda
+
+- **[qBittorrent](https://github.com/qbittorrent/qBittorrent)** memakai Qt dan libtorrent. Proyeknya mendokumentasikan pencarian bawaan, aturan RSS, magnet link, kendali peer dan tracker, penjadwalan, serta Web UI. Banyaknya opsi perlu dipahami. Web UI adalah akses administratif, jadi gunakan autentikasi, selalu perbarui, jaga tetap privat, dan batasi ke jaringan tepercaya.
+- **[Transmission](https://github.com/transmission/transmission)** menyediakan antarmuka native macOS, GTK dan Qt, aplikasi Qt yang kompatibel dengan Windows, daemon tanpa tampilan, serta Web UI untuk kendali jarak jauh. Cocok untuk desktop maupun server kecil. Opsi yang tersedia bergantung pada paket yang dipasang.
+- **[Deluge](https://github.com/deluge-torrent/deluge)** memisahkan daemon dari antarmuka GTK, web, dan konsol. Model plugin cocok untuk layanan yang terus berjalan dan perlu ekstensi, tetapi menambah konfigurasi serta pemeliharaan. Pasang yang benar-benar diperlukan dan perbarui kedua komponennya.
+- **[BiglyBT](https://www.biglybt.com/)** menonjolkan kendali rinci, tag dan kategori, penjadwalan, penggabungan swarm, metasearch, dan dukungan WebTorrent. Banyak pengaturan membantu pengelolaan antrean secara terperinci, tetapi mungkin berlebihan untuk penggunaan sesekali.
+- **[WebTorrent Desktop](https://webtorrent.io/desktop/)** dirancang untuk mulai memutar audio atau video sebelum unduhan selesai. Proyek menyatakan aplikasi desktop dapat terhubung ke peer WebTorrent dan BitTorrent biasa, sedangkan klien browser menggunakan peer yang kompatibel dengan WebRTC. Kelancaran bergantung pada ketersediaan potongan yang dibutuhkan. Halaman proyek masih menyebut Desktop berstatus beta.
+
+Kelima contoh ini menunjukkan pilihan arsitektur, bukan peringkat mutu. Transmission dan Deluge menonjolkan daemon persisten, qBittorrent menggabungkan banyak kontrol, BiglyBT memberi ruang untuk konfigurasi mendalam, dan WebTorrent memprioritaskan pemutaran saat data diterima. Periksa informasi terbaru di [qBittorrent](https://github.com/qbittorrent/qBittorrent-website), [Transmission](https://github.com/transmission/transmission), [Deluge](https://github.com/deluge-torrent/deluge), [daftar fitur BiglyBT](https://static.biglybt.com/features.php), dan [WebTorrent](https://webtorrent.io/desktop/).
+
+## Memilih dan memahami batasannya
+
+Untuk desktop, bandingkan paket sistem operasi, antarmuka, frekuensi pembaruan, dan kontrol yang diperlukan. Untuk komputer tanpa monitor, prioritaskan daemon yang didukung, antarmuka jarak jauh yang diautentikasi, serta instalasi yang mudah dipelihara. Jangan membuka Web UI ke Internet tanpa perlindungan. Untuk antrean berulang, otomasi RSS, kategori, label, batas kecepatan, dan pemilihan berkas mungkin lebih penting daripada tampilan. Streaming dapat dimulai lebih awal, tetapi tidak menjamin pemutaran mulus jika potongan yang diperlukan belum tersedia.
+
+Torrent dapat menggunakan tracker, DHT, pertukaran peer, penemuan lokal, web seed, atau gabungannya. BitTorrent v2 mengubah metadata dan memakai pohon Merkle per berkas sesuai BEP 52. Dukungan bergantung versi, sedangkan torrent hibrida menghubungkan ekosistem v1 dan v2. Karena itu, tabel fitur perlu membedakan dukungan protokol umum dari dukungan ekstensi tertentu pada build yang dipakai.
+
+Klien tidak menjamin anonimitas. Peer bertukar endpoint jaringan dan mekanisme penemuan dapat mengamati koneksi. Enkripsi koneksi tidak otomatis menyembunyikan identitas atau membuat salinan tanpa izin menjadi sah. Unduh hanya materi yang boleh diakses, ambil installer dari sumber resmi, dan perlakukan nama serta isi torrent sebagai masukan yang tidak tepercaya.
+
+Tabel lama juga mencakup pengelola unduhan dan perangkat lunak yang sudah usang. Integrasi browser atau fitur di versi terdahulu tidak membuktikan proyeknya masih dirawat atau aman. Sebelum memasang, periksa rilis resmi, sistem yang didukung, lisensi, riwayat pembaruan, dan dokumentasi terkini. Pilihan ini bukan katalog lengkap atau dukungan komersial.
+
+## Referensi
+
+- [Wikipedia, “Comparison of BitTorrent clients”, revisi arsip](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965)
+- [Indeks BEP](https://www.bittorrent.org/beps/bep_0000.html), [BEP 3](https://www.bittorrent.org/beps/bep_0003.html), [BEP 5](https://www.bittorrent.org/beps/bep_0005.html), [BEP 52](https://www.bittorrent.org/beps/bep_0052.html)
+- [qBittorrent](https://github.com/qbittorrent/qBittorrent-website), [Transmission](https://github.com/transmission/transmission), [Deluge](https://github.com/deluge-torrent/deluge), [BiglyBT](https://static.biglybt.com/features.php), [WebTorrent Desktop](https://webtorrent.io/desktop/)
 
 ## Sumber dan lisensi
 
-Ringkasan ini diterjemahkan dengan bantuan AI dan belum ditinjau oleh editor manusia. Isinya diadaptasi dari artikel [Comparison of BitTorrent clients](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965) yang ditulis oleh kontributor Wikipedia. Teks sumber tersedia di bawah lisensi [Creative Commons Atribusi-BerbagiSerupa 4.0 Internasional](https://creativecommons.org/licenses/by-sa/4.0/). Versi ini disusun dengan format Oh Wiki.
+Artikel ini diteliti dan ditulis ulang untuk Oh Wiki. Artikel Wikipedia berbahasa Inggris [“Comparison of BitTorrent clients”](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965) diakui sebagai sumber yang diberi atribusi bersama referensi protokol dan proyek independen di atas. Teks Wikipedia tersedia berdasarkan lisensi [Creative Commons Atribusi-BerbagiSerupa 4.0 Internasional](https://creativecommons.org/licenses/by-sa/4.0/).

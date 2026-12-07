@@ -1,21 +1,50 @@
 ---
 title: "BitTorrentクライアントの比較"
-description: "BitTorrentプロトコルでピア間ファイル共有を行うソフトウェアの概要です。"
+description: "BitTorrentクライアントの設計、遠隔操作、ストリーミング、プロトコル対応と実用上の制約を資料に基づいて比較する。"
 slug: "Comparison_of_BitTorrent_clients"
 locale: ja
 sourceLocale: en
+translationStatus: localized
 contentType: article
-contentStatus: summary
-translationStatus: ai-translated
+contentStatus: researched
+researchDate: 2026-12-07
 sourceTitle: "Comparison of BitTorrent clients"
 sourceUrl: "https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965"
 license: CC-BY-SA-4.0
 ---
 
-## 概要
+## クライアントの役割とプロトコル
 
-BitTorrentクライアントは、BitTorrentプロトコルを使ってピア間でファイルを共有するソフトウェアです。このプロトコルは、スウォームに接続したピア間で、分割されたファイルの転送を調整します。クライアントを使うと、ユーザーは1つ以上のスウォームでピアとしてデータを交換できます。ピア間通信にはサーバーが不要なため、「クライアント」の意味は従来のクライアント・サーバーモデルとは異なります。プロトコルの開発者であるブラム・コーエンは最初のクライアントも開発し、BitTorrentと名付けて2001年7月に公開しました。多くのクライアントは自由なオープンソースソフトウェアですが、フリーウェア、アドウェア、シェアウェアとして提供されるものもあります。FlashGetやGetRightなどのダウンロード管理ソフトはBitTorrentに対応し、ウェブブラウザーのOpera 12も同プロトコルでファイルを転送できます。2013年、Thunder Networking Technologiesは、一部の従業員が同社のBitTorrent対応ダウンロード管理ソフトXunleiの特定の版にトロイの木馬をひそかに同梱して配布したと公表しました。Xunleiは比較表に含まれています。
+BitTorrentクライアントは、ピア間の転送を調整するソフトウェアである。torrentのメタデータを読み取り、トラッカーや分散型の仕組みでピアを見つけ、データ片を要求して検証し、受信済みの片をほかのピアに共有する。ここでいう「クライアント」は、すべてのファイルが中央サーバーから届くという意味ではない。一方、トラッカーやWeb seedなどのインフラも、データの発見や配布を支える場合がある。基本の通信仕様は[BEP 3](https://www.bittorrent.org/beps/bep_0003.html)に記載されている。[BEP 5](https://www.bittorrent.org/beps/bep_0005.html)はDHTを、[BEP 52](https://www.bittorrent.org/beps/bep_0052.html)はv2のメタデータとハッシュ設計を定める。[BEP一覧](https://www.bittorrent.org/beps/bep_0000.html)には関連する拡張仕様も掲載されている。
+
+同じプロトコルを使っていても、操作性は同一ではない。画面構成、OSとの統合、遠隔操作、自動化、プラグイン、設定の細かさが異なる。機能はリリース、ビルド、有効化したプラグイン、OSに左右される場合がある。以下は設計上の違いを比べるもので、速度ランキングではない。実効速度はswarmの状態、ピアへの到達性、接続数、ストレージ、ネットワークに大きく左右される。条件を統一した検証なしに「最速」を決めるのは適切でない。
+
+## 特徴の異なるクライアント
+
+- **[qBittorrent](https://github.com/qbittorrent/qBittorrent)**はQtとlibtorrentを基盤とする。プロジェクト資料には、統合検索、RSSルール、magnet link、ピアとトラッカーの管理、スケジュール、遠隔操作用Web UIが挙げられている。機能が多い分、設定の理解が必要だ。Web UIは管理画面なので、認証を設定し、更新を保ち、信頼できるネットワーク内に制限する。
+- **[Transmission](https://github.com/transmission/transmission)**はmacOS、GTK、Qtの各UI、Windows互換Qtアプリ、画面なしで動くdaemon、遠隔操作用Web UIを提供する。個人用PCから小規模サーバーまで用途を選べる。実際の設定項目は導入するパッケージを確認したい。
+- **[Deluge](https://github.com/deluge-torrent/deluge)**はdaemonとGTK、Web、コンソールの各UIを分ける。プラグイン方式は常時稼働サービスに機能を足しやすい一方、構成と保守の手間が増える。必要な拡張だけを導入し、daemonとUIの両方を更新する。
+- **[BiglyBT](https://www.biglybt.com/)**は詳細な制御、タグとカテゴリ、スケジュール、swarm merging、メタ検索、WebTorrent対応を特徴とする。キューや速度制限を細かく管理できるが、時々使うだけなら複雑さが勝ることもある。
+- **[WebTorrent Desktop](https://webtorrent.io/desktop/)**は全体のダウンロードが終わる前に音声や動画を再生する用途を重視する。プロジェクトによれば、DesktopはWebTorrentと従来のBitTorrentの両方のピアに接続でき、ブラウザー版はWebRTC対応ピアを使う。再生の可否は必要なデータ片の有無に依存し、公式ページではDesktopを引き続きベータ版としている。
+
+これらは設計の違いであり、品質の順位ではない。TransmissionとDelugeは常時稼働daemon、qBittorrentは一体型の操作環境、BiglyBTは詳細設定、WebTorrentは受信中の再生を重視する。現行の対応状況は[各プロジェクト](https://github.com/qbittorrent/qBittorrent-website)、[Transmission](https://github.com/transmission/transmission)、[Deluge](https://github.com/deluge-torrent/deluge)、[BiglyBTの機能一覧](https://static.biglybt.com/features.php)、[WebTorrent](https://webtorrent.io/desktop/)で確認できる。
+
+## 用途別の選び方と制約
+
+一般的なPC利用では、OS用パッケージ、UI、更新頻度、必要な管理機能を比較する。画面のない機器では、保守可能なインストール方法、対応daemon、認証付き遠隔UIが重要になる。Web UIを無防備なままインターネットへ公開してはならない。定期的な処理ではRSS自動化、カテゴリ、ラベル、速度制限、ファイル選択が見た目より役立つことがある。ストリーミングは早く始められても、必要な片が届かなければ途切れる。
+
+torrentはトラッカー、DHT、ピア交換、ローカル探索、Web seedなどを組み合わせられる。BEP 52のBitTorrent v2はメタデータを変更し、ファイル単位のMerkle treeを使う。対応範囲はバージョンごとに異なり、v1とv2をつなぐhybrid torrentもある。機能表では一般的なプロトコル対応と、特定ビルドでの個別拡張対応を区別する必要がある。
+
+クライアントを選んでも匿名性は保証されない。ピアは通信のためにネットワーク上の接続先を交換し、探索機構が接続情報を扱うこともある。接続の暗号化だけで身元が隠れるわけではなく、無許可の複製が合法になるわけでもない。利用権のあるコンテンツだけを取得し、インストーラーは公式配布元から入手し、torrentの名前やファイルは未検証のデータとして扱う。
+
+古い比較表にはダウンロードマネージャーや旧式のソフトも含まれる。過去の機能やブラウザー統合は、現在も保守され安全である証拠にならない。導入前に公式リリース、対応OS、ライセンス、更新履歴、現行ドキュメントを確認する。ここで挙げた例は網羅的な一覧でも推奨リストでもない。
+
+## 参考資料
+
+- [Wikipedia contributors, “Comparison of BitTorrent clients” (保存版)](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965)
+- [BEP一覧](https://www.bittorrent.org/beps/bep_0000.html)、[BEP 3](https://www.bittorrent.org/beps/bep_0003.html)、[BEP 5](https://www.bittorrent.org/beps/bep_0005.html)、[BEP 52](https://www.bittorrent.org/beps/bep_0052.html)
+- [qBittorrent](https://github.com/qbittorrent/qBittorrent-website)、[Transmission](https://github.com/transmission/transmission)、[Deluge](https://github.com/deluge-torrent/deluge)、[BiglyBT](https://static.biglybt.com/features.php)、[WebTorrent Desktop](https://webtorrent.io/desktop/)
 
 ## 出典とライセンス
 
-この要約はAIの支援を受けて翻訳しており、人間の編集者による確認は受けていません。ウィキペディアの寄稿者が執筆した記事「[Comparison of BitTorrent clients](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965)」をもとにしています。原文は[クリエイティブ・コモンズ 表示-継承 4.0 国際ライセンス](https://creativecommons.org/licenses/by-sa/4.0/)で公開されています。このページはOh Wiki向けに編集されています。
+この記事はOh Wiki向けに調査して新たに執筆した。英語版Wikipediaの[「Comparison of BitTorrent clients」](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965)を、上記の独立したプロトコル資料・プロジェクト資料とともに出典として示す。Wikipediaの文章は[クリエイティブ・コモンズ 表示-継承 4.0 国際ライセンス](https://creativecommons.org/licenses/by-sa/4.0/)で利用できる。

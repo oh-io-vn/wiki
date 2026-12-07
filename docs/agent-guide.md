@@ -10,12 +10,23 @@ Article frontmatter includes:
 
 - `locale`: the language used by the page.
 - `contentType`: `article`, `guide`, or `home`.
-- `contentStatus`: `summary`, `source-only`, or `fallback` for articles.
+- `contentStatus`: `summary`, `researched`, `source-only`, or `fallback` for articles.
+- `researchDate`: date when the research sources were last checked, required for researched articles.
 - `sourceTitle` and `sourceUrl`: the attributed Wikipedia source.
 - `license`: `CC-BY-SA-4.0`.
 - `noindex: true`: required for fallback placeholders.
 
 Keep source metadata in sync with the visible "Source and license" section. A `source-only` article preserves the legacy route and points readers to Wikipedia. A `fallback` page is a placeholder and must not be presented as a translation.
+
+## Research and writing
+
+- Keep `summary` until every localized page has a researched article. Use `researched` only after checking sources and writing the full article in that locale.
+- A researched page is a standalone article, not a short lead or an expanded summary. Give enough background and detail for a reader to understand the subject without opening Wikipedia. Do not impose a word count when a narrow topic has limited reliable evidence.
+- Build each article by comparing reliable sources. Prefer official records for institutional facts and current details, then use independent reporting, academic work, or specialist references for context. Use at least three references across at least two domains as a baseline, and add more where the topic supports it.
+- Cite important claims near the paragraph that uses them. Add a readable source list and preserve Wikipedia attribution and the CC BY-SA 4.0 notice when adapting its article.
+- Separate verified facts from analysis. Synthesize the evidence, explain context, causes, consequences, and competing interpretations where sources support them, and state the limits of uncertain or incomplete records. Date information that can change.
+- Choose headings for the subject. Cover its identity and context, development or chronology, key features or evidence, and effects or significance where relevant. Develop each important section with enough explanation to be useful. Avoid padding sections that the available sources cannot support.
+- Write original prose. Do not copy passages from sources or use Wikipedia as the only research source. Compose each locale's version independently in that language from the research, without a machine-translation service or an English draft as an intermediate translation. Keep source names, citations, factual meaning, and analytical depth consistent while making the writing natural for each locale.
 
 ## Find and read content
 

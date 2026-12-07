@@ -44,24 +44,27 @@ for (const file of await listFiles(join(root, "content"), ".mdx")) {
   if (data.contentType === "home") homeLocales.add(data.locale);
 
   if (data.contentType === "article") {
-    if (!["summary", "source-only", "fallback"].includes(data.contentStatus)) {
-      errors.push(`${relativePath}: contentStatus must be summary, source-only, or fallback`);
+    if (!["summary", "researched", "source-only", "fallback"].includes(data.contentStatus)) {
+      errors.push(`${relativePath}: contentStatus must be summary, researched, source-only, or fallback`);
     }
     if (!data.sourceTitle?.trim()) errors.push(`${relativePath}: sourceTitle is required`);
     if (!localeCodes.has(data.sourceLocale)) {
       errors.push(`${relativePath}: sourceLocale must be one of the supported locales`);
     }
-    if (!["original", "ai-translated"].includes(data.translationStatus)) {
-      errors.push(`${relativePath}: translationStatus must be original or ai-translated`);
+    if (!["original", "localized", "ai-translated"].includes(data.translationStatus)) {
+      errors.push(`${relativePath}: translationStatus must be original, localized, or ai-translated`);
     }
-    if (data.contentStatus !== "summary" || data.noindex === true) {
-      errors.push(`${relativePath}: every article locale must contain an indexable localized summary`);
+    if (!["summary", "researched"].includes(data.contentStatus) || data.noindex === true) {
+      errors.push(`${relativePath}: every article locale must contain indexable content`);
     }
     if (data.translationStatus === "original" && data.locale !== data.sourceLocale) {
       errors.push(`${relativePath}: original content locale must match sourceLocale`);
     }
-    if (data.translationStatus !== "original" && data.locale === data.sourceLocale) {
+    if (["localized", "ai-translated"].includes(data.translationStatus) && data.locale === data.sourceLocale) {
       errors.push(`${relativePath}: source-language content must be marked original`);
+    }
+    if (data.contentStatus === "researched" && data.translationStatus === "ai-translated") {
+      errors.push(`${relativePath}: researched content must be written independently for its locale, not marked ai-translated`);
     }
     if (!data.sourceUrl) {
       errors.push(`${relativePath}: sourceUrl is required`);
@@ -83,6 +86,27 @@ for (const file of await listFiles(join(root, "content"), ".mdx")) {
     }
     if ((body.match(/^## .+$/gm) ?? []).length < 2) {
       errors.push(`${relativePath}: localized summary and source sections are required`);
+    }
+    if (data.contentStatus === "researched") {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(data.researchDate ?? "")) {
+        errors.push(`${relativePath}: researched content needs a YYYY-MM-DD researchDate`);
+      }
+      const headingCount = (body.match(/^## .+$/gm) ?? []).length;
+      if (headingCount < 5) {
+        errors.push(`${relativePath}: researched content needs at least four topic sections and a sources section`);
+      }
+      const researchUrls = [...new Set(
+        [...body.matchAll(/\]\((https:\/\/[^\s)]+)\)/g)]
+          .map((match) => match[1])
+          .filter((url) => {
+            const host = new URL(url).hostname;
+            return !host.endsWith("wikipedia.org") && !host.endsWith("creativecommons.org");
+          }),
+      )];
+      const researchHosts = new Set(researchUrls.map((url) => new URL(url).hostname));
+      if (researchUrls.length < 3 || researchHosts.size < 2) {
+        errors.push(`${relativePath}: researched content needs at least three non-Wikipedia references from two domains`);
+      }
     }
     if (data.contentStatus === "fallback" && data.noindex !== true) {
       errors.push(`${relativePath}: fallback pages must set noindex: true`);

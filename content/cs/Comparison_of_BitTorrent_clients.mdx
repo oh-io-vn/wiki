@@ -1,21 +1,50 @@
 ---
 title: "Srovnání klientů BitTorrent"
-description: "Přehled programů pro sdílení souborů mezi uživateli pomocí protokolu BitTorrent."
+description: "Srovnání architektury, ovládání, streamování a podpory protokolů u klientů BitTorrent založené na dokumentaci."
 slug: "Comparison_of_BitTorrent_clients"
 locale: cs
 sourceLocale: en
+translationStatus: localized
 contentType: article
-contentStatus: summary
-translationStatus: ai-translated
+contentStatus: researched
+researchDate: 2026-12-07
 sourceTitle: "Comparison of BitTorrent clients"
 sourceUrl: "https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965"
 license: CC-BY-SA-4.0
 ---
 
-## Shrnutí
+## Úloha a protokol
 
-Klienti BitTorrentu jsou programy pro sdílení souborů mezi uživateli prostřednictvím protokolu BitTorrent. Ten koordinuje přenos souborů rozdělených na části mezi uživateli připojenými ve skupině zvané roj. Klient umožňuje uživateli vyměňovat data jako člen jednoho či více rojů. Protože komunikace mezi uživateli nevyžaduje server, pojem „klient“ se liší od běžného významu v modelu klient-server. Bram Cohen, autor protokolu, vytvořil první klient BitTorrent, který také pojmenoval BitTorrent a zveřejnil v červenci 2001. Mnohé klienty jsou svobodný software s otevřeným zdrojovým kódem, další jsou freeware, adware nebo shareware. Některé správce stahování, například FlashGet a GetRight, podporují BitTorrent. Soubory přes něj umí přenášet také prohlížeč Opera 12. V roce 2013 společnost Thunder Networking Technologies veřejně uvedla, že někteří její zaměstnanci tajně šířili trojského koně v určitých verzích programu Xunlei, jejího správce stahování kompatibilního s BitTorrentem. Xunlei je zahrnut ve srovnávacích tabulkách.
+Klient BitTorrent koordinuje přenos mezi uživateli. Načte metadata torrentu, vyhledává protějšky pomocí trackerů nebo distribuovaných mechanismů, vyžádá si části dat, ověří je a nabídne dostupné části ostatním. Označení „klient“ neznamená, že všechny soubory pocházejí z centrálního serveru. Trackery, web seedy a další infrastruktura přesto mohou pomáhat data najít nebo poskytnout. Základní protokol popisuje [BEP 3](https://www.bittorrent.org/beps/bep_0003.html). [BEP 5](https://www.bittorrent.org/beps/bep_0005.html) definuje DHT a [BEP 52](https://www.bittorrent.org/beps/bep_0052.html) metadata i hashování ve verzi BitTorrent v2. Rozšíření shrnuje [rejstřík BEP](https://www.bittorrent.org/beps/bep_0000.html).
+
+Společný protokol neznamená stejné používání. Klienti se liší rozhraním, integrací s operačním systémem, vzdáleným ovládáním, automatizací, pluginy a množstvím nastavení. Funkce může záviset na verzi, sestavení, zapnutém pluginu nebo operačním systému. Následující přehled srovnává priority návrhu, nikoli rychlost. Propustnost ovlivňuje stav swarmu, dosažitelnost protějšků, limity spojení, úložiště a síť. Bez řízených testů by obecný žebříček „nejrychlejších klientů“ klamal.
+
+## Příklady různých přístupů
+
+- **[qBittorrent](https://github.com/qbittorrent/qBittorrent)** používá Qt a libtorrent. Projekt uvádí integrované vyhledávání, pravidla RSS, magnetické odkazy, správu protějšků a trackerů, plánování i Web UI pro vzdálené ovládání. Široká nabídka přináší více nastavení. Webové rozhraní je administrativní přístup, proto jej chraňte autentizací, aktualizujte a omezte na důvěryhodné sítě.
+- **[Transmission](https://github.com/transmission/transmission)** nabízí nativní rozhraní macOS, GTK a Qt, aplikaci Qt kompatibilní s Windows, daemon bez grafického rozhraní a Web UI pro vzdálené řízení. Hodí se pro osobní počítač i menší server. Dostupné volby se liší podle instalovaného balíčku.
+- **[Deluge](https://github.com/deluge-torrent/deluge)** odděluje daemon od GTK, webového a konzolového rozhraní. Pluginová architektura umožňuje rozšiřovat trvale běžící službu, ale zvyšuje nároky na konfiguraci a údržbu. Instalujte jen potřebné pluginy a aktualizujte server i rozhraní.
+- **[BiglyBT](https://www.biglybt.com/)** zdůrazňuje podrobné ovládání, štítky a kategorie, plánování, slučování swarmů, metavyhledávání a podporu WebTorrent. Nabízí jemné řízení front a limitů, pro občasné použití však může být složitý.
+- **[WebTorrent Desktop](https://webtorrent.io/desktop/)** se zaměřuje na spuštění přehrávání zvuku nebo videa ještě před stažením celého souboru. Projekt uvádí, že desktopová aplikace se spojuje s peer-to-peer uzly WebTorrent i běžného BitTorrentu, zatímco prohlížečová verze používá protějšky kompatibilní s WebRTC. Plynulost závisí na dostupnosti dat; oficiální stránka stále označuje Desktop jako beta.
+
+Jde o odlišné architektury, nikoli pořadí kvality. Transmission a Deluge kladou důraz na trvale běžící daemon, qBittorrent soustřeďuje ovládání do aplikace, BiglyBT nabízí rozsáhlé nastavení a WebTorrent upřednostňuje přehrávání během přenosu. Aktuální informace zveřejňují [qBittorrent](https://github.com/qbittorrent/qBittorrent-website), [Transmission](https://github.com/transmission/transmission), [Deluge](https://github.com/deluge-torrent/deluge), [funkce BiglyBT](https://static.biglybt.com/features.php) a [WebTorrent](https://webtorrent.io/desktop/).
+
+## Výběr a praktické limity
+
+Na osobním počítači porovnejte balíček pro systém, rozhraní, aktualizace a potřebné ovládací prvky. U zařízení bez monitoru je důležitý podporovaný daemon, autentizované vzdálené rozhraní a udržitelný způsob instalace. Web UI neotevírejte na internet bez ochrany. U opakovaných úloh mohou být důležitější automatizace RSS, kategorie, štítky, limity a výběr souborů než vzhled. Přehrávání může začít dříve, ale není plynulé, pokud chybějí požadované části.
+
+Torrent může využít tracker, DHT, výměnu protějšků, lokální vyhledávání a web seedy. BitTorrent v2 mění metadata a podle BEP 52 používá Merkleovy stromy pro jednotlivé soubory. Podpora závisí na verzi; hybridní torrenty propojují prostředí v1 a v2. Seznam funkcí by proto měl rozlišit obecnou podporu protokolu a konkrétní rozšíření v daném sestavení.
+
+Klient nezaručuje anonymitu. Protějšky si při komunikaci vyměňují síťové adresy a mechanismy vyhledávání mohou pozorovat spojení. Šifrování spojení samo o sobě neskryje totožnost ani nezlegalizuje neoprávněné kopírování. Stahujte jen obsah, k němuž máte oprávnění, instalátory získávejte z oficiálních zdrojů a názvy i soubory torrentů považujte za nedůvěryhodný vstup.
+
+Starší srovnání zahrnují také správce stahování a zastaralý software. Dřívější funkce nebo integrace do prohlížeče nedokazuje, že je projekt stále udržovaný a bezpečný. Před instalací ověřte oficiální vydání, podporované systémy, licenci, historii aktualizací a současnou dokumentaci. Tento výběr není úplný katalog ani doporučení.
+
+## Zdroje
+
+- [Wikipedie, „Comparison of BitTorrent clients“, archivovaná revize](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965)
+- [Index BEP](https://www.bittorrent.org/beps/bep_0000.html), [BEP 3](https://www.bittorrent.org/beps/bep_0003.html), [BEP 5](https://www.bittorrent.org/beps/bep_0005.html), [BEP 52](https://www.bittorrent.org/beps/bep_0052.html)
+- [qBittorrent](https://github.com/qbittorrent/qBittorrent-website), [Transmission](https://github.com/transmission/transmission), [Deluge](https://github.com/deluge-torrent/deluge), [BiglyBT](https://static.biglybt.com/features.php), [WebTorrent Desktop](https://webtorrent.io/desktop/)
 
 ## Zdroj a licence
 
-Toto shrnutí bylo přeloženo s pomocí AI a nebylo zkontrolováno lidským editorem. Vychází z článku [Comparison of BitTorrent clients](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965), který napsali přispěvatelé Wikipedie. Původní text je dostupný pod licencí [Creative Commons Uveďte původ-Zachovejte licenci 4.0 Mezinárodní](https://creativecommons.org/licenses/by-sa/4.0/). Tato verze je upravena pro Oh Wiki.
+Tento článek byl pro Oh Wiki nově zpracován na základě výzkumu. Anglický článek Wikipedie [„Comparison of BitTorrent clients“](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965) uvádíme jako připsaný zdroj spolu s výše uvedenými nezávislými materiály. Text Wikipedie je dostupný pod licencí [Creative Commons Uveďte původ-Zachovejte licenci 4.0 Mezinárodní](https://creativecommons.org/licenses/by-sa/4.0/).

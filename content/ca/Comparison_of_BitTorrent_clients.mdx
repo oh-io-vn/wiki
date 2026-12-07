@@ -1,21 +1,50 @@
 ---
-title: "Comparació de clients de BitTorrent"
-description: "Comparació general dels programes que permeten compartir fitxers entre iguals mitjançant el protocol BitTorrent."
+title: "Comparació de clients BitTorrent"
+description: "Comparació documentada de l’arquitectura, el control, la reproducció en continu i el suport de protocols dels clients BitTorrent."
 slug: "Comparison_of_BitTorrent_clients"
 locale: ca
 sourceLocale: en
+translationStatus: localized
 contentType: article
-contentStatus: summary
-translationStatus: ai-translated
+contentStatus: researched
+researchDate: 2026-12-07
 sourceTitle: "Comparison of BitTorrent clients"
 sourceUrl: "https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965"
 license: CC-BY-SA-4.0
 ---
 
-## Resum
+## Funció i protocol
 
-Els clients de BitTorrent són programes per compartir fitxers entre iguals mitjançant el protocol BitTorrent. Aquest protocol coordina la transferència de fitxers dividits en fragments entre els iguals connectats en un eixam. Un client permet intercanviar dades com a igual en un o més eixams. Com que el protocol entre iguals no necessita cap servidor, el significat de «client» és diferent del que té en el model convencional client-servidor. Bram Cohen, creador del protocol, va desenvolupar el primer client BitTorrent, també anomenat BitTorrent, que es va publicar el juliol de 2001. Alguns clients són programari lliure i de codi obert, mentre que d'altres són gratuïts, inclouen publicitat o es distribueixen com a programari compartit. Gestors de baixades com FlashGet i GetRight admeten BitTorrent, i el navegador Opera 12 també pot transferir fitxers amb aquest protocol. El 2013, Thunder Networking Technologies va revelar públicament que alguns empleats havien distribuït d'amagat un troià amb certes versions de Xunlei, el gestor de baixades de l'empresa compatible amb BitTorrent. Xunlei apareix a les taules comparatives.
+Un client BitTorrent coordina una transferència entre iguals. Llegeix les metadades del torrent, localitza parells mitjançant trackers o mecanismes distribuïts, demana fragments, comprova les dades rebudes i comparteix els fragments disponibles. «Client» no vol dir que tots els fitxers provinguin d’un servidor central. Els trackers, els web seeds i altres serveis encara poden ajudar a trobar o servir dades. El protocol bàsic es descriu a la [BEP 3](https://www.bittorrent.org/beps/bep_0003.html). La [BEP 5](https://www.bittorrent.org/beps/bep_0005.html) defineix la DHT i la [BEP 52](https://www.bittorrent.org/beps/bep_0052.html) tracta les metadades i el resum criptogràfic de BitTorrent v2. L’[índex BEP](https://www.bittorrent.org/beps/bep_0000.html) recull les extensions.
+
+Compartir protocol no fa que els programes siguin intercanviables. Canvien la interfície, la integració amb el sistema, el control remot, l’automatització, els connectors i el grau de configuració. Una funció pot dependre de la versió, la compilació, els connectors activats o el sistema operatiu. Aquesta comparació tracta de prioritats i fluxos de treball, no de velocitat. El rendiment depèn de l’estat de l’eixam, la connectivitat dels parells, els límits de connexió, l’emmagatzematge i la xarxa. Sense una prova controlada, un rànquing universal de velocitat seria enganyós.
+
+## Clients representatius
+
+- **[qBittorrent](https://github.com/qbittorrent/qBittorrent)** es basa en Qt i libtorrent. El projecte documenta cerca integrada, regles RSS, enllaços magnet, control de parells i trackers, planificació i una interfície web. L’amplitud implica més opcions per entendre. La interfície web és una eina d’administració: cal protegir-la amb autenticació, actualitzar-la i limitar-ne l’accés a xarxes de confiança.
+- **[Transmission](https://github.com/transmission/transmission)** ofereix interfícies natives per a macOS, GTK i Qt, una aplicació Qt compatible amb Windows, un daemon sense interfície gràfica i una interfície web de control remot. Pot servir per a un ordinador personal o un servidor petit. Les opcions depenen del paquet instal·lat.
+- **[Deluge](https://github.com/deluge-torrent/deluge)** separa el daemon de les interfícies GTK, web i de consola. El model de connectors permet ampliar serveis persistents, però també afegeix configuració i manteniment. Instal·lar només els necessaris i mantenir tots dos components al dia.
+- **[BiglyBT](https://www.biglybt.com/)** destaca el control detallat, etiquetes i categories, planificació, fusió d’eixams, metacerca i suport WebTorrent. És útil per ajustar cues i límits amb precisió, però pot ser massa complex per a un ús ocasional.
+- **[WebTorrent Desktop](https://webtorrent.io/desktop/)** vol iniciar la reproducció d’àudio o vídeo abans de completar la baixada. El projecte indica que l’aplicació d’escriptori es connecta a parells WebTorrent i BitTorrent convencionals, mentre que el client del navegador depèn de parells compatibles amb WebRTC. La reproducció depèn dels fragments disponibles; la pàgina oficial encara marca Desktop com a beta.
+
+Són arquitectures diferents, no una escala de qualitat. Transmission i Deluge prioritzen el daemon persistent; qBittorrent agrupa controls en una aplicació; BiglyBT ofereix ajustos extensos; WebTorrent prioritza la reproducció mentre arriben dades. Per veure les funcions actuals, consulteu [qBittorrent](https://github.com/qbittorrent/qBittorrent-website), [Transmission](https://github.com/transmission/transmission), [Deluge](https://github.com/deluge-torrent/deluge), les [funcions de BiglyBT](https://static.biglybt.com/features.php) i [WebTorrent](https://webtorrent.io/desktop/).
+
+## Elecció i límits pràctics
+
+En un ordinador personal, compareu el paquet del sistema, la interfície, les actualitzacions i els controls necessaris. En una màquina sense monitor, són importants un daemon compatible, una interfície remota amb autenticació i una instal·lació fàcil de mantenir. No exposeu una interfície web a Internet sense protecció. Per a tasques repetides, l’automatització RSS, les categories, les etiquetes, els límits i la selecció de fitxers poden ser més útils que l’aparença. L’streaming pot començar aviat, però no garanteix una reproducció fluida si falten fragments.
+
+Un torrent pot fer servir tracker, DHT, intercanvi de parells, detecció local i web seeds. BitTorrent v2 canvia les metadades i utilitza arbres de Merkle per fitxer segons la BEP 52. El suport depèn de la versió; els torrents híbrids connecten els entorns v1 i v2. Una taula ha de distingir el suport general del protocol del d’una extensió concreta en una compilació determinada.
+
+El client no aporta anonimat. Els parells intercanvien punts de connexió de xarxa i els mecanismes de descoberta poden observar les connexions. El xifratge d’un enllaç no amaga automàticament la identitat ni legalitza una còpia no autoritzada. Baixeu només contingut al qual tingueu dret, obteniu instal·ladors de fonts oficials i tracteu noms i fitxers torrent com a dades no fiables.
+
+Les taules antigues també poden incloure gestors de baixades i programes obsolets. Una funció antiga o la integració amb un navegador no demostra que el projecte continuï mantingut o sigui segur. Abans d’instal·lar, comproveu les versions oficials, els sistemes compatibles, la llicència, l’historial d’actualitzacions i la documentació actual. Aquesta selecció no és exhaustiva ni és un aval.
+
+## Referències
+
+- [Viquipèdia, “Comparison of BitTorrent clients”, revisió arxivada](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965)
+- [Índex BEP](https://www.bittorrent.org/beps/bep_0000.html), [BEP 3](https://www.bittorrent.org/beps/bep_0003.html), [BEP 5](https://www.bittorrent.org/beps/bep_0005.html), [BEP 52](https://www.bittorrent.org/beps/bep_0052.html)
+- [qBittorrent](https://github.com/qbittorrent/qBittorrent-website), [Transmission](https://github.com/transmission/transmission), [Deluge](https://github.com/deluge-torrent/deluge), [BiglyBT](https://static.biglybt.com/features.php), [WebTorrent Desktop](https://webtorrent.io/desktop/)
 
 ## Font i llicència
 
-Aquest resum s'ha traduït amb ajuda de la IA i no l'ha revisat cap editor humà. S'adapta de l'article [Comparison of BitTorrent clients](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965), escrit pels col·laboradors de la Viquipèdia. El text original es distribueix sota la llicència [Creative Commons Reconeixement-CompartirIgual 4.0 Internacional](https://creativecommons.org/licenses/by-sa/4.0/). Aquesta versió s'ha adaptat al format d'Oh Wiki.
+Aquest article s’ha investigat i redactat de nou per a Oh Wiki. L’article anglès de la Viquipèdia [«Comparison of BitTorrent clients»](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965) s’identifica com a font atribuïda, juntament amb les fonts independents anteriors. El text de la Viquipèdia està disponible sota la llicència [Creative Commons Reconeixement-CompartirIgual 4.0 Internacional](https://creativecommons.org/licenses/by-sa/4.0/).

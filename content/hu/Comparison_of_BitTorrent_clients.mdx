@@ -1,21 +1,50 @@
 ---
 title: "BitTorrent-kliensek összehasonlítása"
-description: "A BitTorrent protokollal, felhasználók között fájlokat megosztó programok áttekintése."
+description: "Forrásokra támaszkodó összehasonlítás a BitTorrent-kliensek felépítéséről, vezérléséről, streameléséről és protokolltámogatásáról."
 slug: "Comparison_of_BitTorrent_clients"
 locale: hu
 sourceLocale: en
+translationStatus: localized
 contentType: article
-contentStatus: summary
-translationStatus: ai-translated
+contentStatus: researched
+researchDate: 2026-12-07
 sourceTitle: "Comparison of BitTorrent clients"
 sourceUrl: "https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965"
 license: CC-BY-SA-4.0
 ---
 
-## Összefoglaló
+## Feladat és protokoll
 
-A BitTorrent-kliensek a BitTorrent protokollt használó, felhasználók közötti fájlmegosztó programok. A protokoll az adatfolyam résztvevői között hangolja össze a részekre bontott fájlok átvitelét. A kliens lehetővé teszi, hogy a felhasználó egy vagy több adatfolyam résztvevőjeként cseréljen adatokat. Mivel a peer-to-peer kommunikációhoz nincs szükség szerverre, a „kliens” fogalma itt eltér a kliens-szerver modellben megszokott jelentéstől. Bram Cohen, a protokoll szerzője készítette az első klienst is, amely a BitTorrent nevet kapta, és 2001 júliusában jelent meg. Sok kliens szabad, nyílt forráskódú szoftver, mások freeware, reklámprogram vagy shareware formájában érhetők el. Egyes letöltéskezelők, például a FlashGet és a GetRight, támogatják a BitTorrentet. Az Opera 12 böngésző szintén képes fájlokat továbbítani a protokollon keresztül. A Thunder Networking Technologies 2013-ban nyilvánosságra hozta, hogy néhány alkalmazott bizonyos Xunlei-verziókkal titokban trójai programot terjesztett. A Xunlei a cég BitTorrent-kompatibilis letöltéskezelője, és szerepel az összehasonlító táblázatokban.
+A BitTorrent-kliens a peer-to-peer adatátvitelt hangolja össze. Beolvassa a torrent metaadatait, trackerek vagy elosztott mechanizmusok segítségével peer-eket keres, adatdarabokat kér, ellenőrzi a fogadott részeket, majd a rendelkezésre álló darabokat más peer-ekkel is megosztja. A „kliens” itt nem azt jelenti, hogy minden fájl központi szerverről érkezik. Trackerek, web seedek és más infrastruktúrák ettől még segíthetnek az adatok megtalálásában vagy kiszolgálásában. Az alap protokollt a [BEP 3](https://www.bittorrent.org/beps/bep_0003.html) írja le. A [BEP 5](https://www.bittorrent.org/beps/bep_0005.html) a DHT-t, a [BEP 52](https://www.bittorrent.org/beps/bep_0052.html) pedig a BitTorrent v2 metaadatait és hash-elési eljárását határozza meg. A [BEP-jegyzék](https://www.bittorrent.org/beps/bep_0000.html) sorolja fel a bővítéseket.
+
+A közös protokoll nem teszi egyformává a programokat. Különböznek a felület, az operációs rendszerrel való integráció, a távoli vezérlés, az automatizálás, a bővítmények és a konfiguráció mélysége szerint. Egy funkció függhet a kiadástól, a buildtől, a bekapcsolt bővítménytől vagy a rendszertől. Az alábbi összevetés a tervezési szempontokról szól, nem a letöltési sebességről. Az átviteli sebességre a swarm állapota, a peer-ek elérhetősége, a kapcsolati limitek, a háttértár és a hálózat is hat. Kontrollált teszt nélkül félrevezető lenne általános „leggyorsabb” rangsort adni.
+
+## Eltérő megközelítésű kliensek
+
+- **[qBittorrent](https://github.com/qbittorrent/qBittorrent)** Qt-ra és libtorrentre épül. A projekt integrált keresést, RSS-szabályokat, magnet linkeket, peer- és trackervezérlést, ütemezést és távoli Web UI-t dokumentál. A sok beállítás tanulást igényel. A Web UI adminisztrációs felület: hitelesítéssel, frissítésekkel és megbízható hálózatra korlátozással kell védeni.
+- **[Transmission](https://github.com/transmission/transmission)** macOS-, GTK- és Qt-felületeket, Windows-kompatibilis Qt-alkalmazást, grafikus felület nélküli daemont és távoli Web UI-t kínál. Asztali gépen és kisebb szerveren is használható. Az elérhető beállítások a telepített csomagtól függenek.
+- **[Deluge](https://github.com/deluge-torrent/deluge)** külön kezeli a daemont, valamint a GTK-, webes és konzolfelületet. A bővítményes felépítés rugalmas, de több konfigurációt és karbantartást igényel. Csak a szükséges bővítményeket telepítsd, és tartsd naprakészen a szolgáltatást és a felületet.
+- **[BiglyBT](https://www.biglybt.com/)** részletes vezérlést, címkéket, kategóriákat, ütemezést, swarm-összevonást, meta-keresést és WebTorrent-támogatást kínál. Összetett sorok és sebességkorlátok szabályozására alkalmas, alkalmi használatra viszont túl sok lehet.
+- **[WebTorrent Desktop](https://webtorrent.io/desktop/)** célja, hogy a hang vagy videó már a teljes letöltés előtt elinduljon. A projekt szerint a desktop alkalmazás WebTorrent- és hagyományos BitTorrent-peer-ekkel is kommunikál; a böngészős kliens WebRTC-kompatibilis peer-ekre támaszkodik. A lejátszás a szükséges darabok elérhetőségétől függ, az oldal pedig továbbra is bétának jelöli a Desktopot.
+
+Ezek eltérő architektúrák példái, nem minőségi sorrend. A Transmission és a Deluge a tartósan futó daemonra épít, a qBittorrent sok vezérlőt egy alkalmazásban egyesít, a BiglyBT a részletes testreszabásra, a WebTorrent pedig a letöltés közbeni lejátszásra összpontosít. Aktuális adatokat a projektek adnak: [qBittorrent](https://github.com/qbittorrent/qBittorrent-website), [Transmission](https://github.com/transmission/transmission), [Deluge](https://github.com/deluge-torrent/deluge), a [BiglyBT funkciólistája](https://static.biglybt.com/features.php) és [WebTorrent](https://webtorrent.io/desktop/).
+
+## Választás és gyakorlati korlátok
+
+Asztali használatnál érdemes összevetni az operációs rendszerhez készült csomagot, a felületet, a frissítések gyakoriságát és a szükséges vezérlőket. Kijelző nélküli gépen fontosabb a támogatott daemon, a hitelesített távoli felület és a fenntartható telepítés. A Web UI-t nem szabad védelem nélkül kitenni az internetre. Ismétlődő feladatoknál az RSS-automatizálás, a kategóriák, címkék, limitek és fájlkiválasztás többet számíthatnak a megjelenésnél. A streamelés hamarabb indulhat, de a lejátszás nem folyamatos, ha a szükséges adatdarabok hiányoznak.
+
+A torrent trackert, DHT-t, peer-cserét, helyi felderítést és web seedet is használhat. A BitTorrent v2 a BEP 52 szerint módosított metaadatokat és fájlonkénti Merkle-fákat alkalmaz. A támogatás verziófüggő, a hibrid torrentek pedig összekötik a v1 és v2 világát. A funkciólistában ezért külön kell választani az általános protokolltámogatást egy konkrét bővítmény adott buildben való támogatásától.
+
+A kliensválasztás nem jelent anonimitást. A peer-ek hálózati végpontokat cserélnek, a felderítési rendszerek pedig láthatnak kapcsolatadatokat. A kapcsolat titkosítása önmagában nem rejti el a személyazonosságot, és nem teszi jogszerűvé a jogosulatlan másolatot. Csak jogszerűen elérhető tartalmat tölts le, a telepítőket hivatalos helyről szerezd be, és kezeld a torrentneveket és -fájlokat nem megbízható adatként.
+
+A régi összehasonlító táblázatok letöltéskezelőket és elavult szoftvereket is felsorolhatnak. Egy korábbi funkció vagy böngésző-integráció nem bizonyítja, hogy a projekt ma is karbantartott vagy biztonságos. Telepítés előtt ellenőrizd a hivatalos kiadást, a támogatott rendszereket, a licencet, a frissítési előzményeket és az aktuális dokumentációt. Ez a válogatás nem teljes katalógus és nem ajánlás.
+
+## Források
+
+- [Wikipédia, „Comparison of BitTorrent clients”, archivált változat](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965)
+- [BEP-jegyzék](https://www.bittorrent.org/beps/bep_0000.html), [BEP 3](https://www.bittorrent.org/beps/bep_0003.html), [BEP 5](https://www.bittorrent.org/beps/bep_0005.html), [BEP 52](https://www.bittorrent.org/beps/bep_0052.html)
+- [qBittorrent](https://github.com/qbittorrent/qBittorrent-website), [Transmission](https://github.com/transmission/transmission), [Deluge](https://github.com/deluge-torrent/deluge), [BiglyBT](https://static.biglybt.com/features.php), [WebTorrent Desktop](https://webtorrent.io/desktop/)
 
 ## Forrás és licenc
 
-Ez az összefoglaló MI segítségével készült fordítás, amelyet emberi szerkesztő nem ellenőrzött. A Wikipédia közreműködői által írt [Comparison of BitTorrent clients](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965) című cikken alapul. Az eredeti szöveg a [Creative Commons Nevezd meg! - Így add tovább! 4.0 Nemzetközi](https://creativecommons.org/licenses/by-sa/4.0/) licenc alatt érhető el. Ez a változat az Oh Wiki formátumához készült.
+A cikket az Oh Wiki számára új kutatás alapján írtuk meg. Az angol Wikipédia [„Comparison of BitTorrent clients”](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965) szócikkét a fenti független protokoll- és projektforrások mellett megjelölt forrásként tüntetjük fel. A Wikipédia szövege a [Creative Commons Nevezd meg! - Így add tovább! 4.0 Nemzetközi](https://creativecommons.org/licenses/by-sa/4.0/) licenc alatt érhető el.

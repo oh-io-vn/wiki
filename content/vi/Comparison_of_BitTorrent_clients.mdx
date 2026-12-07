@@ -1,21 +1,65 @@
 ---
 title: "So sánh các ứng dụng khách BitTorrent"
-description: "Tổng quan các chương trình chia sẻ tệp ngang hàng sử dụng giao thức BitTorrent."
+description: "Phân tích dựa trên nguồn về kiến trúc, điều khiển, phát trực tuyến, hỗ trợ giao thức và giới hạn thực tế của các ứng dụng BitTorrent."
 slug: "Comparison_of_BitTorrent_clients"
 locale: vi
 sourceLocale: en
+translationStatus: localized
 contentType: article
-contentStatus: summary
-translationStatus: ai-translated
+contentStatus: researched
+researchDate: 2026-12-07
 sourceTitle: "Comparison of BitTorrent clients"
 sourceUrl: "https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965"
 license: CC-BY-SA-4.0
 ---
 
-## Tóm tắt
+## Ứng dụng khách BitTorrent làm gì
 
-Các ứng dụng khách BitTorrent là chương trình chia sẻ tệp ngang hàng qua giao thức BitTorrent. Giao thức điều phối việc truyền các tệp được chia thành nhiều phần giữa các máy ngang hàng kết nối trong một swarm. Ứng dụng khách cho phép người dùng trao đổi dữ liệu với tư cách một peer trong một hoặc nhiều swarm. Vì giao thức ngang hàng không cần máy chủ, khái niệm “client” ở đây khác với cách dùng thông thường trong mô hình máy khách-máy chủ. Bram Cohen, tác giả giao thức, tạo ứng dụng khách BitTorrent đầu tiên, cũng mang tên BitTorrent, và phát hành vào tháng 7 năm 2001. Nhiều ứng dụng khách là phần mềm tự do, mã nguồn mở, còn các ứng dụng khác thuộc loại miễn phí, có quảng cáo hoặc dùng thử có giới hạn. Một số trình quản lý tải xuống như FlashGet và GetRight hỗ trợ BitTorrent. Trình duyệt Opera 12 cũng có thể truyền tệp qua giao thức này. Năm 2013, Thunder Networking Technologies công khai rằng một số nhân viên đã bí mật phát tán trojan kèm một số phiên bản Xunlei, trình quản lý tải xuống hỗ trợ BitTorrent của công ty. Xunlei được đưa vào các bảng so sánh.
+Ứng dụng khách BitTorrent điều phối việc truyền dữ liệu ngang hàng. Nó đọc metadata của torrent, tìm peer qua tracker hoặc cơ chế phân tán, yêu cầu từng mảnh dữ liệu, kiểm tra mảnh nhận được rồi chia sẻ các mảnh sẵn có với peer khác. Từ “client” ở đây không có nghĩa mọi tệp đều đến từ máy chủ trung tâm. Các peer trong một swarm có thể tiếp tục trao đổi dữ liệu với nhau, dù tracker, web seed và hạ tầng khác vẫn có thể giúp tìm hoặc cung cấp dữ liệu. Cơ chế thông điệp nền tảng được mô tả trong [BEP 3](https://www.bittorrent.org/beps/bep_0003.html). Danh mục [BEP](https://www.bittorrent.org/beps/bep_0000.html) còn ghi nhận các mở rộng như DHT phân tán ở [BEP 5](https://www.bittorrent.org/beps/bep_0005.html) và thiết kế metadata, hàm băm thế hệ v2 ở [BEP 52](https://www.bittorrent.org/beps/bep_0052.html).
+
+Cùng dùng một giao thức không khiến các ứng dụng giống nhau khi sử dụng. Chúng khác về giao diện, tích hợp hệ điều hành, điều khiển từ xa, tự động hóa, plugin, cách tìm peer và mức độ cấu hình. Tính năng do dự án công bố cũng có thể phụ thuộc phiên bản, bản dựng, plugin đã bật hoặc hệ điều hành. Phần so sánh dưới đây tập trung vào ưu tiên thiết kế và quy trình sử dụng, không xếp hạng tốc độ tải. Thông lượng còn phụ thuộc sức khỏe swarm, khả năng kết nối peer, giới hạn kết nối, thiết bị lưu trữ và mạng của người dùng. Nếu không có môi trường thử nghiệm được kiểm soát, tuyên bố ứng dụng nào “nhanh nhất” sẽ thiếu cơ sở.
+
+## Một số ứng dụng tiêu biểu
+
+| Ứng dụng | Thiết kế và điểm mạnh | Đánh đổi cần cân nhắc |
+| --- | --- | --- |
+| [qBittorrent](https://github.com/qbittorrent/qBittorrent) | Ứng dụng desktop dùng Qt và libtorrent. Dự án nêu tìm kiếm tích hợp, quy tắc RSS, magnet link, quản lý peer và tracker, lập lịch cùng Web UI để điều khiển từ xa. | Nhiều tính năng đồng nghĩa có thêm thiết lập cần hiểu. Web UI là bề mặt quản trị, nên yêu cầu xác thực, cập nhật thường xuyên, giữ riêng tư và chỉ cho phép truy cập từ mạng tin cậy. |
+| [Transmission](https://github.com/transmission/transmission) | Có giao diện native cho macOS, GTK và Qt, ứng dụng Qt tương thích Windows, daemon không giao diện và Web UI để điều khiển từ xa. Có thể dùng trên máy cá nhân hoặc máy chủ nhỏ. | Daemon và giao diện đồ họa là các cách chạy hoặc điều khiển phiên riêng. Cần kiểm tra giao diện và thiết lập nào có trong gói cài đặt cụ thể. |
+| [Deluge](https://github.com/deluge-torrent/deluge) | Dùng mô hình daemon/client, cung cấp giao diện GTK, web và console. Kiến trúc plugin phù hợp với dịch vụ chạy nền và khả năng bổ sung tiện ích. | Tách daemon khỏi giao diện làm tăng các bước cấu hình. Plugin vừa mở rộng tính năng vừa tạo trách nhiệm bảo trì. Chỉ cài phần cần thiết và cập nhật cả hai thành phần. |
+| [BiglyBT](https://www.biglybt.com/) | Tập trung vào điều khiển chi tiết, tag và danh mục, lập lịch, ghép swarm, tìm kiếm nhiều nguồn và hỗ trợ WebTorrent. Hướng đến người muốn tùy chỉnh sâu hàng đợi, giới hạn tốc độ và cách tổ chức. | Nhiều lựa chọn có thể khó học và không cần thiết cho nhu cầu tải thông thường. Hãy xác nhận tính năng trong phiên bản đang cài và tài liệu tương ứng. |
+| [WebTorrent Desktop](https://webtorrent.io/desktop/) | Nhắm đến việc phát âm thanh hoặc video trước khi tải xong toàn bộ tệp. Dự án cho biết bản desktop kết nối được với peer WebTorrent lẫn BitTorrent thông thường, còn WebTorrent trong trình duyệt dựa vào peer tương thích WebRTC. | Việc phát phụ thuộc mảnh dữ liệu có sẵn và thứ tự ưu tiên. Trang dự án vẫn ghi Desktop ở trạng thái beta, nên cần kiểm tra tình trạng phát hành và gói cho hệ điều hành trước khi dùng lâu dài. |
+
+Các dự án này thể hiện kiến trúc khác nhau, không phải bảng xếp hạng chất lượng. qBittorrent tập trung nhiều điều khiển trong ứng dụng desktop. Transmission và Deluge nhấn mạnh daemon chạy liên tục cùng quản trị từ xa. BiglyBT đưa ra nhiều công cụ tổ chức và tinh chỉnh. WebTorrent ưu tiên tham gia mạng từ trình duyệt và phát nội dung trong lúc nhận dữ liệu. Tài liệu của từng dự án là nguồn phù hợp nhất để kiểm tra nền tảng và chức năng hiện được hỗ trợ: [qBittorrent](https://github.com/qbittorrent/qBittorrent-website), [Transmission](https://github.com/transmission/transmission), [Deluge](https://github.com/deluge-torrent/deluge), [BiglyBT](https://static.biglybt.com/features.php), [WebTorrent Desktop](https://webtorrent.io/desktop/).
+
+## Chọn theo quy trình sử dụng
+
+Với nhu cầu desktop thông thường, hãy so sánh gói dành cho hệ điều hành, giao diện, nhịp cập nhật và các chức năng điều khiển thực sự cần. Với máy chạy không màn hình, nên ưu tiên daemon, giao diện từ xa được hỗ trợ, xác thực và cách cài đặt có thể bảo trì. Transmission và Deluge có tài liệu về mô hình daemon/client; qBittorrent cũng có Web UI. Giao diện web tiện lợi nhưng không nên mở công khai trên Internet. Hãy dùng xác thực và hướng dẫn mạng của dự án, cập nhật phần mềm và giới hạn truy cập trong ranh giới tin cậy.
+
+Nếu quản lý hàng đợi lớn hoặc tác vụ lặp lại, tự động hóa RSS, danh mục, nhãn, giới hạn tốc độ và lựa chọn từng tệp có thể quan trọng hơn vẻ ngoài. Với phát trực tuyến, WebTorrent có thể ưu tiên yêu cầu những mảnh cần phát trước, nhưng không bảo đảm phát trơn tru khi các mảnh đó chưa có. Client nhiều chức năng có thể hữu ích để thử nghiệm, nhưng số lượng tính năng không tự làm cho lần truyền dữ liệu trở nên riêng tư, hợp pháp hay an toàn.
+
+## Hỗ trợ giao thức và giới hạn thực tế
+
+Một torrent có thể dùng tracker, DHT, trao đổi peer, tìm peer trong mạng cục bộ, web seed hoặc kết hợp các cách này. Magnet link bắt đầu bằng mã định danh rồi lấy metadata từ mạng nếu client hỗ trợ các mở rộng cần thiết. BitTorrent v2 thay đổi metadata và dùng cây Merkle theo từng tệp cùng định danh dựa trên SHA-256, như BEP 52 mô tả. Mức hỗ trợ có thể chưa đầy đủ hoặc khác theo phiên bản; torrent lai giúp nối hệ sinh thái v1 và v2. [BEP registry](https://www.bittorrent.org/beps/bep_0000.html) liệt kê các mở rộng, còn từng dự án mô tả cách triển khai của mình. Vì vậy, bảng tính năng cần phân biệt “hỗ trợ họ giao thức” với “có hỗ trợ mở rộng cụ thể trong bản dựng này”.
+
+Client cũng không tạo tính ẩn danh. Peer thông thường phải trao đổi địa chỉ mạng để kết nối; tracker và cơ chế tìm peer khác có thể thấy thông tin kết nối. Mã hóa kết nối peer, nếu có, không đồng nghĩa che giấu danh tính hoặc khiến việc sao chép nội dung trái phép trở nên hợp pháp. Chỉ tải nội dung mà bạn có quyền truy cập, lấy bộ cài từ nguồn chính thức và xem tên tệp cùng nội dung torrent là dữ liệu không đáng tin cậy.
+
+## Cách đọc các bảng so sánh cũ
+
+Bài nguồn liệt kê cả client đầy đủ, trình quản lý tải xuống và phần mềm đời cũ từng có thể xử lý torrent. Thông tin về nền tảng và giao thức cũng thay đổi theo thời gian. Việc một trình duyệt từng tích hợp tính năng, một bản phát hành cũ có hỗ trợ giao thức hay một chức năng đến từ bên thứ ba không chứng minh dự án hiện còn được bảo trì hoặc an toàn. Trước khi cài đặt, hãy xem trang phát hành chính thức, hệ điều hành còn hỗ trợ, giấy phép, lịch sử cập nhật và tài liệu hiện hành. Các ví dụ trên so sánh một số kiến trúc tiêu biểu có nguồn dẫn, không phải danh mục đầy đủ hay lời chứng thực.
+
+## Tài liệu tham khảo
+
+- [Cộng tác viên Wikipedia, “Comparison of BitTorrent clients” (bản lưu trữ)](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965)
+- [Danh mục BitTorrent Enhancement Proposals](https://www.bittorrent.org/beps/bep_0000.html)
+- [BEP 3: Đặc tả giao thức BitTorrent](https://www.bittorrent.org/beps/bep_0003.html)
+- [BEP 5: Giao thức DHT](https://www.bittorrent.org/beps/bep_0005.html)
+- [BEP 52: Đặc tả BitTorrent v2](https://www.bittorrent.org/beps/bep_0052.html)
+- [qBittorrent, mã nguồn website chính thức](https://github.com/qbittorrent/qBittorrent-website)
+- [Kho mã nguồn chính thức của Transmission](https://github.com/transmission/transmission)
+- [Kho mã nguồn chính thức của Deluge](https://github.com/deluge-torrent/deluge)
+- [Danh sách tính năng BiglyBT](https://static.biglybt.com/features.php)
+- [WebTorrent Desktop](https://webtorrent.io/desktop/)
 
 ## Nguồn và giấy phép
 
-Bản tóm tắt này được dịch với sự hỗ trợ của AI và chưa được biên tập viên con người rà soát. Nội dung được biên soạn từ bài [Comparison of BitTorrent clients](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965) của các cộng tác viên Wikipedia. Văn bản nguồn được cấp phép theo [Creative Commons Ghi công-Chia sẻ tương tự 4.0 Quốc tế](https://creativecommons.org/licenses/by-sa/4.0/). Bản này được trình bày theo định dạng của Oh Wiki.
+Bài viết này được nghiên cứu và biên soạn mới cho Oh Wiki. Bài Wikipedia tiếng Anh [“Comparison of BitTorrent clients”](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965) được ghi nhận là nguồn có ghi công cùng với tài liệu giao thức và dự án độc lập ở trên. Nội dung Wikipedia được cấp phép theo [Creative Commons Ghi công-Chia sẻ tương tự 4.0 Quốc tế](https://creativecommons.org/licenses/by-sa/4.0/).

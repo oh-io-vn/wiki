@@ -1,21 +1,50 @@
 ---
 title: "Porównanie klientów BitTorrent"
-description: "Przegląd programów do wymiany plików między użytkownikami za pomocą protokołu BitTorrent."
+description: "Oparte na źródłach porównanie architektury, sterowania, odtwarzania i obsługi protokołów przez klientów BitTorrent."
 slug: "Comparison_of_BitTorrent_clients"
 locale: pl
 sourceLocale: en
+translationStatus: localized
 contentType: article
-contentStatus: summary
-translationStatus: ai-translated
+contentStatus: researched
+researchDate: 2026-12-07
 sourceTitle: "Comparison of BitTorrent clients"
 sourceUrl: "https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965"
 license: CC-BY-SA-4.0
 ---
 
-## Podsumowanie
+## Rola i protokół
 
-Klienty BitTorrent to programy do wymiany plików między użytkownikami za pomocą protokołu BitTorrent. Protokół koordynuje przesyłanie plików podzielonych na segmenty między równorzędnymi uczestnikami połączonymi w roju. Klient pozwala użytkownikowi wymieniać dane jako uczestnik jednego lub kilku rojów. Ponieważ komunikacja równorzędna nie wymaga serwera, pojęcie „klienta” różni się tu od jego zwykłego znaczenia w modelu klient-serwer. Bram Cohen, twórca protokołu, opracował pierwszy klient o nazwie BitTorrent i opublikował go w lipcu 2001 roku. Wiele klientów to wolne oprogramowanie o otwartym kodzie, inne są bezpłatne, zawierają reklamy albo są udostępniane na zasadach shareware. Menedżery pobierania, takie jak FlashGet i GetRight, obsługują BitTorrent. Pliki przez ten protokół może przesyłać również przeglądarka Opera 12. W 2013 roku Thunder Networking Technologies ujawniło, że niektórzy pracownicy potajemnie rozpowszechniali trojana w wybranych wersjach programu Xunlei, firmowego menedżera pobierania obsługującego BitTorrent. Xunlei uwzględniono w tabelach porównawczych.
+Klient BitTorrent koordynuje transfer peer-to-peer. Odczytuje metadane torrenta, wyszukuje peerów za pomocą trackerów lub mechanizmów rozproszonych, pobiera fragmenty, sprawdza dane i udostępnia posiadane fragmenty innym. „Klient” nie oznacza tutaj, że pliki zawsze pochodzą z centralnego serwera. Trackery, web seedy i inne usługi nadal mogą pomagać w wyszukiwaniu lub dostarczaniu danych. Podstawę protokołu opisuje [BEP 3](https://www.bittorrent.org/beps/bep_0003.html). [BEP 5](https://www.bittorrent.org/beps/bep_0005.html) określa DHT, a [BEP 52](https://www.bittorrent.org/beps/bep_0052.html) metadane i haszowanie BitTorrent v2. [Indeks BEP](https://www.bittorrent.org/beps/bep_0000.html) zbiera rozszerzenia.
+
+Wspólny protokół nie sprawia, że aplikacje działają tak samo. Różnią się interfejsem, integracją z systemem, zdalnym sterowaniem, automatyzacją, wtyczkami i liczbą ustawień. Dostępność funkcji może zależeć od wersji, kompilacji, włączonych modułów i systemu operacyjnego. To porównanie dotyczy założeń i sposobu użycia, a nie szybkości pobierania. Przepustowość zależy od roju, osiągalności peerów, limitów połączeń, pamięci masowej i sieci. Bez kontrolowanego testu powszechny ranking „najszybszego klienta” byłby mylący.
+
+## Przykłady różnych podejść
+
+- **[qBittorrent](https://github.com/qbittorrent/qBittorrent)** korzysta z Qt i libtorrent. Projekt opisuje wyszukiwanie, reguły RSS, magnet linki, kontrolę peerów i trackerów, harmonogram oraz zdalny Web UI. Wiele opcji wymaga poznania. Web UI daje dostęp administracyjny, dlatego należy go uwierzytelnić, aktualizować i ograniczyć do zaufanej sieci.
+- **[Transmission](https://github.com/transmission/transmission)** udostępnia natywne interfejsy macOS, GTK i Qt, aplikację Qt zgodną z Windows, daemon bez interfejsu graficznego i Web UI do zdalnej kontroli. Może działać na komputerze osobistym lub małym serwerze. Dostępne opcje zależą od zainstalowanego pakietu.
+- **[Deluge](https://github.com/deluge-torrent/deluge)** oddziela daemon od interfejsów GTK, WWW i konsoli. Model wtyczek pasuje do stale działającej usługi, ale zwiększa nakład konfiguracji i utrzymania. Instalować tylko potrzebne rozszerzenia i aktualizować oba elementy.
+- **[BiglyBT](https://www.biglybt.com/)** oferuje szczegółowe sterowanie, tagi, kategorie, harmonogram, łączenie rojów, metawyszukiwanie i obsługę WebTorrent. Pozwala precyzyjnie organizować kolejki, ale może być zbyt rozbudowany przy sporadycznym użyciu.
+- **[WebTorrent Desktop](https://webtorrent.io/desktop/)** ma uruchamiać dźwięk lub wideo przed pobraniem całości. Według projektu aplikacja desktopowa łączy się z peerami WebTorrent i zwykłego BitTorrent, a klient przeglądarkowy korzysta z peerów zgodnych z WebRTC. Odtwarzanie zależy od dostępności fragmentów; strona projektu nadal oznacza wersję Desktop jako beta.
+
+To przykłady architektur, a nie oceny jakości. Transmission i Deluge podkreślają działający stale daemon; qBittorrent skupia wiele sterowań w aplikacji; BiglyBT zapewnia rozbudowane ustawienia; WebTorrent skupia się na odtwarzaniu podczas odbioru danych. Aktualne informacje podają [qBittorrent](https://github.com/qbittorrent/qBittorrent-website), [Transmission](https://github.com/transmission/transmission), [Deluge](https://github.com/deluge-torrent/deluge), [funkcje BiglyBT](https://static.biglybt.com/features.php) i [WebTorrent](https://webtorrent.io/desktop/).
+
+## Wybór i ograniczenia
+
+Na komputerze osobistym warto porównać pakiet systemowy, interfejs, tempo aktualizacji i potrzebne sterowanie. Na urządzeniu bez monitora ważniejsze są obsługiwany daemon, uwierzytelniony interfejs zdalny i łatwa w utrzymaniu instalacja. Nie należy udostępniać Web UI w Internecie bez zabezpieczeń. Przy powtarzalnych zadaniach automatyzacja RSS, kategorie, etykiety, limity i wybór plików mogą być ważniejsze niż wygląd. Odtwarzanie może rozpocząć się wcześniej, ale zależy od dostępności potrzebnych fragmentów.
+
+Torrent może korzystać z trackera, DHT, wymiany peerów, lokalnego wykrywania i web seedów. BitTorrent v2 zmienia metadane i używa osobnych drzew Merkle dla plików, zgodnie z BEP 52. Obsługa zależy od wersji, a torrenty hybrydowe łączą środowiska v1 i v2. Tabela funkcji powinna odróżniać ogólną obsługę protokołu od obsługi konkretnego rozszerzenia w danej kompilacji.
+
+Klient nie zapewnia anonimowości. Peery wymieniają adresy sieciowe, a mechanizmy wykrywania mogą obserwować połączenia. Szyfrowanie połączenia nie ukrywa automatycznie tożsamości ani nie legalizuje nieautoryzowanej kopii. Pobierać należy wyłącznie materiały, do których ma się uprawnienia; instalatory uzyskiwać z oficjalnych źródeł, a nazwy i zawartość torrentów traktować jako niezaufane dane.
+
+Starsze zestawienia obejmują również menedżery pobierania i nieaktualne programy. Dawna funkcja lub integracja z przeglądarką nie dowodzi, że projekt jest nadal utrzymywany lub bezpieczny. Przed instalacją sprawdzić oficjalne wydania, obsługiwane systemy, licencję, historię aktualizacji i bieżącą dokumentację. Ten wybór nie jest pełnym katalogiem ani rekomendacją.
+
+## Źródła
+
+- [Wikipedia, „Comparison of BitTorrent clients”, zarchiwizowana rewizja](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965)
+- [Indeks BEP](https://www.bittorrent.org/beps/bep_0000.html), [BEP 3](https://www.bittorrent.org/beps/bep_0003.html), [BEP 5](https://www.bittorrent.org/beps/bep_0005.html), [BEP 52](https://www.bittorrent.org/beps/bep_0052.html)
+- [qBittorrent](https://github.com/qbittorrent/qBittorrent-website), [Transmission](https://github.com/transmission/transmission), [Deluge](https://github.com/deluge-torrent/deluge), [BiglyBT](https://static.biglybt.com/features.php), [WebTorrent Desktop](https://webtorrent.io/desktop/)
 
 ## Źródło i licencja
 
-To podsumowanie przetłumaczono z pomocą AI i nie zostało sprawdzone przez redaktora. Opracowano je na podstawie artykułu [Comparison of BitTorrent clients](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965) autorstwa współtwórców Wikipedii. Tekst źródłowy udostępniono na licencji [Creative Commons Uznanie autorstwa-Na tych samych warunkach 4.0 Międzynarodowa](https://creativecommons.org/licenses/by-sa/4.0/). Tę wersję przygotowano w formacie Oh Wiki.
+Artykuł został opracowany od nowa na podstawie badań dla Oh Wiki. Angielski artykuł Wikipedii [„Comparison of BitTorrent clients”](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965) jest wskazany jako przypisane źródło wraz z niezależnymi materiałami o protokole i projektach. Tekst Wikipedii jest dostępny na licencji [Creative Commons Uznanie autorstwa-Na tych samych warunkach 4.0 Międzynarodowa](https://creativecommons.org/licenses/by-sa/4.0/).

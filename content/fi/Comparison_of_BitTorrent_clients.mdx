@@ -1,21 +1,50 @@
 ---
 title: "BitTorrent-asiakasohjelmien vertailu"
-description: "Yleiskatsaus BitTorrent-protokollaa käyttävistä vertaisverkkojen tiedostonjako-ohjelmista."
+description: "Lähteisiin perustuva vertailu BitTorrent-asiakkaiden arkkitehtuurista, hallinnasta, suoratoistosta ja protokollatuesta."
 slug: "Comparison_of_BitTorrent_clients"
 locale: fi
 sourceLocale: en
+translationStatus: localized
 contentType: article
-contentStatus: summary
-translationStatus: ai-translated
+contentStatus: researched
+researchDate: 2026-12-07
 sourceTitle: "Comparison of BitTorrent clients"
 sourceUrl: "https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965"
 license: CC-BY-SA-4.0
 ---
 
-## Yhteenveto
+## Tehtävä ja protokolla
 
-BitTorrent-asiakasohjelmat ovat BitTorrent-protokollaa käyttäviä vertaisverkkojen tiedostonjako-ohjelmia. Protokolla koordinoi osiin jaettujen tiedostojen siirtoa parvessa yhteydessä olevien vertaisten välillä. Asiakasohjelmalla käyttäjä voi vaihtaa tietoja vertaisena yhdessä tai useammassa parvessa. Koska vertaisverkko ei tarvitse palvelinta, asiakkaan merkitys poikkeaa tavanomaisesta asiakas-palvelinmallista. Protokollan kehittäjä Bram Cohen teki myös ensimmäisen asiakkaan, jonka nimeksi tuli BitTorrent ja joka julkaistiin heinäkuussa 2001. Monet asiakkaat ovat vapaita avoimen lähdekoodin ohjelmia, mutta osa on maksuttomia, mainosrahoitteisia tai shareware-ohjelmia. FlashGetin ja GetRightin kaltaiset lataustenhallintaohjelmat tukevat BitTorrentia. Myös Opera 12 -selain voi siirtää tiedostoja protokollalla. Thunder Networking Technologies ilmoitti vuonna 2013, että jotkut sen työntekijät olivat levittäneet salaa troijalaista tietyissä yrityksen BitTorrentia tukevan Xunlei-lataustenhallintaohjelman versioissa. Xunlei on mukana vertailutaulukoissa.
+BitTorrent-asiakasohjelma koordinoi vertaisverkossa tapahtuvaa siirtoa. Se lukee torrentin metatiedot, etsii vertaisia seurantalistojen tai hajautettujen mekanismien avulla, pyytää datan osia, tarkistaa ne ja jakaa saatavilla olevat osat muille. ”Asiakas” ei tässä tarkoita, että kaikki tiedostot tulisivat keskitetystä palvelimesta. Trackerit, web seed -palvelut ja muu infrastruktuuri voivat silti auttaa datan löytämisessä tai tarjoamisessa. Perusprotokolla kuvataan [BEP 3:ssa](https://www.bittorrent.org/beps/bep_0003.html). [BEP 5](https://www.bittorrent.org/beps/bep_0005.html) määrittelee DHT:n ja [BEP 52](https://www.bittorrent.org/beps/bep_0052.html) BitTorrent v2:n metatiedot ja hajautuksen. [BEP-hakemisto](https://www.bittorrent.org/beps/bep_0000.html) kokoaa laajennukset.
+
+Yhteinen protokolla ei tee ohjelmista samanlaisia. Erot koskevat käyttöliittymää, järjestelmäintegraatiota, etähallintaa, automaatiota, lisäosia ja asetusten määrää. Toiminto voi riippua versiosta, koontiversiosta, käytössä olevista lisäosista tai käyttöjärjestelmästä. Tämä vertailu käsittelee suunnittelua ja käyttötapoja, ei nopeutta. Siirtonopeuteen vaikuttavat swarmin tila, vertaisten tavoitettavuus, yhteysrajat, tallennus ja verkko. Ilman vakioituja testejä yleinen ”nopein asiakas” -järjestys olisi harhaanjohtava.
+
+## Erilaisia asiakasohjelmia
+
+- **[qBittorrent](https://github.com/qbittorrent/qBittorrent)** käyttää Qt:ta ja libtorrentia. Projekti mainitsee integroidun haun, RSS-säännöt, magnet-linkit, vertaisten ja trackereiden hallinnan, ajastuksen sekä etähallinnan Web-käyttöliittymällä. Laaja toimintovalikoima vaatii perehtymistä. Web-käyttöliittymä on hallintapinta: suojaa se tunnistautumisella, päivitä ja rajaa luotettuun verkkoon.
+- **[Transmission](https://github.com/transmission/transmission)** tarjoaa macOS-, GTK- ja Qt-käyttöliittymät, Windows-yhteensopivan Qt-sovelluksen, graafittoman demonin ja etähallinnan Web-käyttöliittymällä. Se sopii työpöydälle ja pienelle palvelimelle. Toiminnot vaihtelevat paketin mukaan.
+- **[Deluge](https://github.com/deluge-torrent/deluge)** erottaa demonin GTK-, verkko- ja konsolikäyttöliittymistä. Lisäosamalli sopii jatkuvasti käynnissä olevaan palveluun, mutta lisää asetusten ja ylläpidon tarvetta. Asenna vain tarpeelliset lisäosat ja päivitä sekä palvelu että käyttöliittymä.
+- **[BiglyBT](https://www.biglybt.com/)** korostaa tarkkaa hallintaa, tunnisteita ja luokkia, ajastusta, swarmien yhdistämistä, metahakua ja WebTorrent-tukea. Yksityiskohtainen säätö auttaa monimutkaisissa jonoissa, mutta voi olla liikaa satunnaiskäyttöön.
+- **[WebTorrent Desktop](https://webtorrent.io/desktop/)** pyrkii käynnistämään äänen tai videon toiston ennen tiedoston valmistumista. Projektin mukaan työpöytäsovellus yhdistää WebTorrent- ja tavallisen BitTorrent-verkon vertaisiin, kun taas selainversio käyttää WebRTC-yhteensopivia vertaisia. Toisto riippuu tarvittavien osien saatavuudesta. Projektisivu merkitsee Desktopin yhä beta-versioksi.
+
+Nämä ovat erilaisia arkkitehtuureja, eivät laatuluokkia. Transmission ja Deluge painottavat jatkuvasti toimivaa demonia, qBittorrent kokoaa hallinnan yhteen sovellukseen, BiglyBT tarjoaa paljon säätöjä ja WebTorrent painottaa toistoa latauksen aikana. Ajantasaiset tiedot löytyvät [qBittorrentista](https://github.com/qbittorrent/qBittorrent-website), [Transmissionista](https://github.com/transmission/transmission), [Delugesta](https://github.com/deluge-torrent/deluge), [BiglyBT:n ominaisuusluettelosta](https://static.biglybt.com/features.php) ja [WebTorrentista](https://webtorrent.io/desktop/).
+
+## Valinta ja käytännön rajat
+
+Työpöytäkäytössä vertaa järjestelmäpakettia, käyttöliittymää, päivityksiä ja tarvittavaa hallintaa. Näytöttömällä laitteella tärkeämpiä ovat tuettu demoni, todennettu etähallinta ja ylläpidettävä asennus. Älä jätä Web-käyttöliittymää suojaamatta avoimeen internetiin. Toistuvissa tehtävissä RSS-automaatio, luokat, tunnisteet, rajat ja tiedostovalinta voivat olla ulkoasua tärkeämpiä. Suoratoisto voi alkaa varhain, mutta ei takaa katkotta toistoa, jos tarvittavia osia ei ole saatavilla.
+
+Torrent voi käyttää trackereita, DHT:tä, vertaisten vaihtoa, lähiverkon etsintää ja web seedejä. BitTorrent v2 muuttaa metatietoja ja käyttää tiedostokohtaisia Merkle-puita BEP 52:n mukaisesti. Tuki riippuu versiosta, ja hybriditorrentit yhdistävät v1- ja v2-ympäristöjä. Ominaisuuslistassa kannattaa erottaa yleinen protokollatuki tietyn laajennuksen tuesta juuri kyseisessä koontiversiossa.
+
+Asiakasohjelman valinta ei takaa anonymiteettiä. Vertaiset vaihtavat verkkoyhteystietoja, ja etsintämekanismit voivat nähdä yhteyksiä. Yhteyden salaus ei itsessään piilota käyttäjän henkilöllisyyttä tai tee luvattomasta kopiosta laillista. Lataa vain sisältöä, johon sinulla on oikeus, hae asennusohjelmat virallisista lähteistä ja käsittele torrentien nimiä ja sisältöä epäluotettavana syötteenä.
+
+Vanhoissa vertailuissa voi olla myös latauksenhallintaohjelmia ja vanhentuneita sovelluksia. Aiempi ominaisuus tai selainintegraatio ei osoita, että projektia ylläpidetään tai se on turvallinen nyt. Tarkista ennen asentamista viralliset julkaisut, tuetut järjestelmät, lisenssi, päivityshistoria ja nykyinen dokumentaatio. Tämä valikoima ei ole kattava luettelo eikä suositus.
+
+## Lähteet
+
+- [Wikipedia, ”Comparison of BitTorrent clients”, arkistoitu versio](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965)
+- [BEP-hakemisto](https://www.bittorrent.org/beps/bep_0000.html), [BEP 3](https://www.bittorrent.org/beps/bep_0003.html), [BEP 5](https://www.bittorrent.org/beps/bep_0005.html), [BEP 52](https://www.bittorrent.org/beps/bep_0052.html)
+- [qBittorrent](https://github.com/qbittorrent/qBittorrent-website), [Transmission](https://github.com/transmission/transmission), [Deluge](https://github.com/deluge-torrent/deluge), [BiglyBT](https://static.biglybt.com/features.php), [WebTorrent Desktop](https://webtorrent.io/desktop/)
 
 ## Lähde ja lisenssi
 
-Tämä yhteenveto on käännetty tekoälyn avustamana, eikä ihmiseditori ole tarkistanut sitä. Se perustuu Wikipedian kirjoittajien artikkeliin [Comparison of BitTorrent clients](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965). Alkuperäinen teksti on saatavilla [Creative Commons Nimeä-Tarttuva 4.0 Kansainvälinen](https://creativecommons.org/licenses/by-sa/4.0/) -lisenssillä. Tämä versio on muotoiltu Oh Wikiä varten.
+Tämä artikkeli tutkittiin ja kirjoitettiin uudelleen Oh Wikille. Englanninkielinen Wikipedia-artikkeli [”Comparison of BitTorrent clients”](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965) on mainittu lähteenä yhdessä yllä olevien riippumattomien protokolla- ja projektiviitteiden kanssa. Wikipedian teksti on saatavilla [Creative Commons Nimeä-Tarttuva 4.0 Kansainvälinen](https://creativecommons.org/licenses/by-sa/4.0/) -lisenssillä.

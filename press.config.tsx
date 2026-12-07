@@ -16,6 +16,26 @@ const geistVietnamese = await readFile(
     "geist-vietnamese-wght-normal.woff2",
   ),
 );
+const geistLatin = await readFile(
+  join(
+    process.cwd(),
+    "node_modules",
+    "@fontsource-variable",
+    "geist",
+    "files",
+    "geist-latin-wght-normal.woff2",
+  ),
+);
+const geistLatinExt = await readFile(
+  join(
+    process.cwd(),
+    "node_modules",
+    "@fontsource-variable",
+    "geist",
+    "files",
+    "geist-latin-ext-wght-normal.woff2",
+  ),
+);
 
 export default createPress(
   toFumadocsSource(await getCollection("docs"), await getCollection("meta")),
@@ -26,7 +46,15 @@ export default createPress(
       filter: (page) => page.data.noindex !== true,
       section: (folder) => (folder.index !== undefined ? { collapse: true } : false),
     },
-    ogImage: { options: { fonts: [{ name: "Geist", data: geistVietnamese }] } },
+    ogImage: {
+      options: {
+        fonts: [
+          { name: "Geist", data: geistLatin },
+          { name: "Geist", data: geistLatinExt },
+          { name: "Geist", data: geistVietnamese },
+        ],
+      },
+    },
     robots: {
       additionalContent: "Content-Signal: search=yes, ai-train=no, use=reference",
     },

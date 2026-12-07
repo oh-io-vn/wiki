@@ -1,21 +1,51 @@
 ---
-title: "BitTorrent клиентан юкъара нисдар"
-description: "BitTorrent протоколца пиран юкъахь файл лелор йолчу программан юкъара хьажа."
+title: "BitTorrent-клиенташ дистар"
+description: "BitTorrent-клиенташна юкъара дистар: системан структура, хьалха а, тIехьара а лелар, стриминг, протоколан хьалхаматта а."
 slug: "Comparison_of_BitTorrent_clients"
 locale: ce
 sourceLocale: en
+translationStatus: localized
 contentType: article
-contentStatus: summary
-translationStatus: ai-translated
+contentStatus: researched
+researchDate: 2026-12-07
 sourceTitle: "Comparison of BitTorrent clients"
 sourceUrl: "https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965"
 license: CC-BY-SA-4.0
 ---
 
-## ЖамӀ дар
+## Протоколан гIуллакх
 
-BitTorrent клиентан файлаш пиран юкъахь лело программаш ю, BitTorrent протокол лелош. Протоколан файлаш сегментехь дакъаделла, цхьаьнакхетарехь йолчу пиран юкъахь дӀадӀахьош. Клиент User-га пиран юкъахь данна файл лело а, меттигаш юкъахь хила а гӀо до. Пир-пирца болх сервер дацахь, «клиент» синоним кхин маьӀна деза, клиент-сервер моделан хӀумаца дистайна. Протоколан автор Брам Коэн хьалха BitTorrent клиент а хӀоттийра, цуьнан цӀе BitTorrent йолчу, 2001 шеран июле арахецна. Клиентан совнахь вукъараш свободни а, открын кодан а бу, вукъараш freeware, adware я shareware ю. FlashGet а, GetRight а доуладераш BitTorrent лелош, Opera 12 браузер а файл дӀадахьа йиш ю. 2013 шарахь Thunder Networking Technologies къастийра, цуьнан болхлой Xunlei программаца, цӀе троян йозуш, секретно дӀахӀоттийна; Xunlei BitTorrent лелош йолу доуладераш ю. Xunlei нисдарийн таблицаш чохь кхочуш ю.
+BitTorrent-клиент — пирийца-пирийца (peer-to-peer) машехь йоза дIадаларца болх беш программа ю. И torrent-метаданнаш лело, tracker я кхин машен хьалхара механизмашца пирий лаха, йоза тIехьара йоккха долуш дIабайта, тIерахьара дика хилар талла, а цхьаьна хила йиш йолу дакъош кхин пирийца дIадало. «Клиент» бохург дерриге йоза центральни сервере долуш хилар ца ду. Tracker, Web seed а, кхин хьалхаматта а дата лаха я дIадайта гIо деш хила тарло. Протоколан хьалхара спецификаци [BEP 3](https://www.bittorrent.org/beps/bep_0003.html) чохь ю. [BEP 5](https://www.bittorrent.org/beps/bep_0005.html) DHT протокол билгалдо, [BEP 52](https://www.bittorrent.org/beps/bep_0052.html) BitTorrent v2 метаданнаш а, хеш йоьзуш йолу система а дийца. [BEP индекс](https://www.bittorrent.org/beps/bep_0000.html) юкъара расширениш яздина.
 
-## Хьост а, лицензия а
+Цхьаьна протокол лелош хилча а, программанаш юкъара хьалха цхьаьна хилац. Интерфейс, OSца болу доьзна хилар, хьалха а тIехьара а лелар, автоматизаци, плагины, конфигурациан кхачамаш тIе хьаьжна къаьсташ ду. Функци верси, билд, йовзаш йолу плагин я OS тIе хьаьжна хила йиш ю. Хьан долу дистар дизайн а, лелар а ю, хьалхара хьажар юкъара «хIун чIогIа» бохуш рейтинг ца ю. ДIаялар дика хилар swarm хьал, пирийна кхачар, связанийн лимиташ, хьал а, маша а тIе хьаьжна ду. Хьалха доьзуш тесташ доцуш юкъара дика клиент болх тахка дика дац.
 
-ХӀара жамӀ дар ИИ гӀоьнца гочдина ду, адаман редакторо тийша дац. Википедин декъашхоша яздина [Comparison of BitTorrent clients](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965) статья тӀера хӀоттийна. Хьостан текст [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/) лицензина тӀехь бу. ХӀара версия Oh Wiki форматехь хӀоттийна.
+## Хьалха-кхетамаш къаьсташ йолу клиентош
+
+- **[qBittorrent](https://github.com/qbittorrent/qBittorrent)** Qt а libtorrent а лело. Проекто интегрированни поиск, RSS-правилаш, magnet-ссылкаш, пирийна а tracker-ашна а лелар, расписани, Web UI дIаделла. Функцин дукхаллинца кхетам кхочуш хила беза. Web UI администрацин меттиг ю, цундела authentication лело, хьалхара обновлениш дIаделла, тIера маше а кхача а кIезиг деза.
+- **[Transmission](https://github.com/transmission/transmission)** macOS, GTK, Qt интерфейсаш, Windows-ца болх беш Qt программа, графически интерфейсо йоцу daemon, хьалха леларна Web UI дIаделла. Локал компьютер а, кIезиг сервер а лелош хила йиш ю. Функцин гIуллакх пакета тIе хьаьжна къаьсташ ду.
+- **[Deluge](https://github.com/deluge-torrent/deluge)** daemon а GTK, web, console интерфейсаш а къаьстина дIадолу. Plugin-аш долу структура цхьаца функци лело гIо йо, амма конфигураци а, хьалхара кхочушхилар а дукха йо. Деза плагин бен дIабелла, сервис а интерфейс а хьалхара дIаделла.
+- **[BiglyBT](https://www.biglybt.com/)** кхочуш хьажар, тэгаш, категори, расписани, swarm цхьаьна дIаялар, метапоиск, WebTorrent лелар дIабелла. Очередь а лимиташ а кхочуш лелош хила йиш ю, амма кIезиг дIаяларна чIагIа хила тарло.
+- **[WebTorrent Desktop](https://webtorrent.io/desktop/)** виде а аудио а файлаш дIадайлар кхоьллина ду, дерриге файл арахьа ца хилахьа. Проекто Desktop WebTorrent а обычни BitTorrent пирийца а связна хила тарло боху; браузеран версия WebRTC-ца кхочуш пирий лело. Плейбек деза дакъош хиларна тIе хьаьжна ю. Проектан сайт Desktop beta хетар дIаделла.
+
+И проектанаш къаьсташ йолу структураш хьажар ю, кхочуш хиларан рейтинг ца ю. Transmission а Deluge а daemon хьалха лела, qBittorrent дукха лелар цхьа программехь дIайолу, BiglyBT кхочуш конфигураци лело, WebTorrent дата тIехьара кхочуш хиларца видео дIайолу. Хьалхара хьажарша [qBittorrent](https://github.com/qbittorrent/qBittorrent-website), [Transmission](https://github.com/transmission/transmission), [Deluge](https://github.com/deluge-torrent/deluge), [BiglyBT функци лист](https://static.biglybt.com/features.php), [WebTorrent](https://webtorrent.io/desktop/) дIаяло.
+
+## Леларан хаьржар а, практикан кхачам а
+
+Локал компьютерехь OS пакета, интерфейс, обновленийн хенаш, деза контроль дистар деза. Экран йоцу аппаратехь хьалхара daemon, authentication йолу remote interface, хьалхара установка кхочуш лелар деза. Web UI хьалха хамга йоцу интернета ца дIайалла. Хьалха лела задачаехь RSS автоматизаци, категори, тегаш, лимиташ, файл хаьржар интерфейсан сурт тIехь хьалха хила тарло. Стриминг хьалха дIаело мегар ду, амма деза дакъош доцуш дика дIаэца ца мегар.
+
+Torrent tracker, DHT, пирийца обмен, локал поиск, Web seed лело тарло. BitTorrent v2 метаданнаш хийца, BEP 52-га хьажча файл хьалхара Merkle tree лело. Хьалхара поддершка верси тIе хьаьжна ю, hybrid torrent-аш v1 а v2 а юкъара дIайо. Функцин листехь юкъара протокол хьалха кхочуш хилар а, кхочуш билд чохь конкретни расширени хилар а къаьстина хила деза.
+
+Клиент хаьржар анонимность ца йо. Пирийца байланышка адресаш дIадело, а обнаруженин механизмаш байланыш хьажа йиш ю. Связь шифр хилар цхьанна ца хьажа, цаьрга леларан дага а ца билгалйо, йоцуш дIаялар легальни ца йо. Легальни хила йиш йолу контент бен дIаэца, установка официальни источникехьара дIаяла, torrentан цIераш а файл а йовзаш долу ввод хетта.
+
+Цхьа хьалхара таблицашхьара download manager-аш а, хьалха болх ца беш программаш а ю. Хьалха йолу функци я браузеран интеграци хила хилар проект хьалхара дIаболх беш а, къайла а хилар ца билгалдо. Установка хилале официальни релизаш, OS поддершка, лиценз, обновленийн истори, хьалха документаци дика хьажа. И дистар дерриге каталог а, рекомендованни список а дац.
+
+## Источникаш
+
+- [Wikipedia, “Comparison of BitTorrent clients”, архиван верси](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965)
+- [BEP индекс](https://www.bittorrent.org/beps/bep_0000.html), [BEP 3](https://www.bittorrent.org/beps/bep_0003.html), [BEP 5](https://www.bittorrent.org/beps/bep_0005.html), [BEP 52](https://www.bittorrent.org/beps/bep_0052.html)
+- [qBittorrent](https://github.com/qbittorrent/qBittorrent-website), [Transmission](https://github.com/transmission/transmission), [Deluge](https://github.com/deluge-torrent/deluge), [BiglyBT](https://static.biglybt.com/features.php), [WebTorrent Desktop](https://webtorrent.io/desktop/)
+- [Chechen-English and English-Chechen Dictionary, University of California, Berkeley](https://slavic.berkeley.edu/node/188)
+
+## Источник а, лиценз а
+
+И статью Oh Wiki-н хьалхара талламан тIехь кхин язйина. Англий Википедехь йолу [“Comparison of BitTorrent clients”](https://en.wikipedia.org/wiki/Comparison_of_BitTorrent_clients?oldid=1374540965) статью а, протоколан а, проектан а независимни источник а яздина. Википедийн текст [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/) лицензехь ду.

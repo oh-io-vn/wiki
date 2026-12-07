@@ -6,6 +6,13 @@ import locales from "./data/locales.json";
 const localeSchema = z.enum(
   locales.map(({ code }) => code) as [string, ...string[]],
 );
+const researchDateSchema = z.preprocess(
+  (value) =>
+    value instanceof Date && !Number.isNaN(value.valueOf())
+      ? value.toISOString().slice(0, 10)
+      : value,
+  z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+);
 
 export const collections = {
   docs: defineCollection({
@@ -16,8 +23,9 @@ export const collections = {
       locale: localeSchema,
       sourceLocale: localeSchema.optional(),
       contentType: z.enum(["article", "guide", "home"]),
-      contentStatus: z.enum(["summary", "source-only", "fallback"]).optional(),
-      translationStatus: z.enum(["original", "ai-translated"]).optional(),
+      contentStatus: z.enum(["summary", "researched", "source-only", "fallback"]).optional(),
+      researchDate: researchDateSchema.optional(),
+      translationStatus: z.enum(["original", "localized", "ai-translated"]).optional(),
       sourceTitle: z.string().optional(),
       sourceUrl: z.string().url().optional(),
       license: z.literal("CC-BY-SA-4.0").optional(),
