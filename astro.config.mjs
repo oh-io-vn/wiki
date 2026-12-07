@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import press from "@fumapress/astro";
 
 export default defineConfig({
-  site: "https://wiki.oh.io.vn",
+  site: "https://oh.io.vn",
   output: "static",
   integrations: [
     press({

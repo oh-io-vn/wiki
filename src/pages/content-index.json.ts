@@ -10,14 +10,14 @@ export const GET: APIRoute = async () => {
       locale: code,
       language: name,
       pageCount: (await getContentIndexPages(code)).length,
-      indexUrl: new URL(`/content-index/${code}.json`, "https://wiki.oh.io.vn").href,
+      indexUrl: new URL(`/content-index/${code}.json`, import.meta.env.SITE).href,
     })),
   );
 
   return new Response(
     `${JSON.stringify({
       schemaVersion: 1,
-      site: "https://wiki.oh.io.vn",
+      site: import.meta.env.SITE,
       localeCount: localeIndexes.length,
       pageCount: localeIndexes.reduce((count, item) => count + item.pageCount, 0),
       locales: localeIndexes,

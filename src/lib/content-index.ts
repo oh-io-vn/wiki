@@ -22,8 +22,8 @@ export async function getContentIndexPages(locale?: string) {
         ...(data.contentStatus ? { status: data.contentStatus } : {}),
         ...(data.sourceLocale ? { sourceLocale: data.sourceLocale } : {}),
         ...(data.translationStatus ? { translationStatus: data.translationStatus } : {}),
-        url: new URL(path, "https://wiki.oh.io.vn").href,
-        markdownUrl: new URL(`${path}.md`, "https://wiki.oh.io.vn").href,
+        url: new URL(path, import.meta.env.SITE).href,
+        markdownUrl: new URL(`${path}.md`, import.meta.env.SITE).href,
         ...(data.sourceUrl
           ? {
               source: {

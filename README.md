@@ -1,6 +1,6 @@
 # Oh Wiki
 
-A static wiki for [wiki.oh.io.vn](https://wiki.oh.io.vn), built with Fumapress on Astro, Fumadocs UI, Tailwind CSS, shadcn/ui, and TypeScript.
+A static wiki for [oh.io.vn](https://oh.io.vn), built with Fumapress on Astro, Fumadocs UI, Tailwind CSS, shadcn/ui, and TypeScript.
 
 ## Requirements
 
@@ -45,7 +45,7 @@ GitHub Actions checks types and builds the site on pull requests. A push to `mai
 
 - Node.js version `24`
 - GitHub Pages source set to `GitHub Actions`
-- Custom domain set to `wiki.oh.io.vn`
+- Custom domain set to `oh.io.vn`
 - Cloudflare manages DNS only. The `wiki` subdomain points to GitHub Pages in DNS-only mode.
 
 ## Project structure
